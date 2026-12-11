@@ -1,0 +1,49 @@
+=====================================================================
+OATHWELL ACADEMY — CODEX WEB SETUP & 3 BUILD PROMPTS
+=====================================================================
+
+BEFORE PASS 1 (ONE-TIME 30-SECOND SETUP IN CODEX WEB):
+1. Extract this zip into your GitHub repo root (alongside your `UI UX/` folder) and push to GitHub.
+2. Open https://chatgpt.com/codex -> Select your repo -> Open Environment Settings -> Set Setup Script to:
+   npm install
+3. Run Pass 1 -> Merge PR -> Run Pass 2 -> Merge PR -> Run Pass 3 -> Merge PR.
+   (Tip: For Pass 2 & Pass 3, you can select 2x Best-of-N in Codex Web and merge the cleaner UI!)
+
+---------------------------------------------------------------------
+PASS 1 — Foundation, Tailwind Design System, BRIX, Lab Bridge & Login
+---------------------------------------------------------------------
+Read `AGENTS.md`, `SPEC.md`, `.agents/skills/ui-craft/SKILL.md`, and `.agents/skills/lab-bridge/SKILL.md`. Inspect `UI UX/` thoroughly (leave `UI UX/` intact as reference).
+
+Build Pass 1 of **Oathwell Academy** at the repo root:
+1. Configure TypeScript, Vite `6.4.5` (with multi-entry `index.html` + `lab.html` for zero-collision lab isolation), Tailwind CSS (`tailwind.config.js` + `postcss.config.js` with Oathwell teal tokens and Nunito / Space Grotesk fonts), and copy `UI UX/assets/brand/logo.webp` -> `public/brand/logo.webp` and all 94 `.webp` images -> `public/images/`.
+2. Port `src/brix/` (all 29 expressions + 9 costumes) as a shared React component.
+3. Integrate the full Class 8 AI Chapter 1 standalone lab (`UI UX/standalone-lab-class8-ai-ch1/`) into `lab.html` / `src/labs/class8-ai-ch1/` preserving all 11 missions and `.webp` images, unifying warn color to `#f59e0b`, upgrading outer visual polish, and wiring the 3-event `postMessage` bridge (`OATHWELL_PROGRESS`, `OATHWELL_MISTAKE`, `OATHWELL_COMPLETE`, and `OATHWELL_GATE`).
+4. Build `src/state/labStore.ts` (NoSQL-style document store synced via `localStorage` + `BroadcastChannel("oathwell-live-v1")`) seeded with Greenwood Public School, Lab-1 (`PC-01`..`PC-25`), pairing code `SCH-402`, 6 grade teachers, and weekly logs.
+5. Build the industrial-grade Login & Role Gateway (`/`) with hardcoded credential login AND a clean 1-click Demo Access drawer listing all credentials clearly, plus the desktop app shell (248px/76px sidebar + 64px topbar).
+
+Run `npx tsc --noEmit && npm run build` and verify zero errors.
+
+---------------------------------------------------------------------
+PASS 2 — Student Shared PC Portal & Teacher Phone/Desktop Remote
+---------------------------------------------------------------------
+Read `AGENTS.md`, `SPEC.md`, `.agents/skills/ui-craft/SKILL.md`, and `.agents/skills/lab-bridge/SKILL.md`.
+
+Build the complete **Student Shared PC Portal (`/student`)** and **Teacher Portal (`/teacher`)** wired live to `src/state/labStore.ts`:
+1. Implement EVERY Student Shared PC checkbox in `SPEC.md` (6-digit pairing `SCH-402` + desk picker, waiting state with BRIX, Class 3–8 dashboard launching the isolated Class 8 AI Ch 1 lab fullscreen, Silent Raise Hand, side-docked BRIX with 3-Tier Hint Ladder + Bilingual Eng/Hinglish glossary, Offline Auto-Save badge, Fast-Finisher Bonus Sandbox, 15-sec 1-tap reflection, instant reaction to Freeze All / Single PC Lock / Step Gatekeeper / Broadcast Hint / 15-sec Pulse Poll, plus a subtle collapsible Demo Sync Controls pill).
+2. Implement EVERY Teacher Portal checkbox in `SPEC.md` (grade role login + optional substitute name handover, Start/End Period with 1-tap Lab-1 conflict handover, live 25-seat color-coded heatmap with tap-to-inspect sheet for Clear Alert & Single PC Lock, 1-tap Freeze All, Chapter Lock/Unlock, Step Gatekeeper range, Live Misconception Radar banner at 4+ stalled PCs, Broadcast Quick Hint, 15-sec Live Pulse Poll with live results, 2-Min Chapter Cheat-Sheet, and 30-min Unplugged Backup Mode).
+3. Ensure the Teacher Portal feels native and thumb-friendly on `390px` mobile screens AND crisp on `1366px+` desktop screens.
+
+Run `npx tsc --noEmit && npm run build` and verify zero errors.
+
+---------------------------------------------------------------------
+PASS 3 — Principal Portal, Super Admin, Print Kits & Complete Docs
+---------------------------------------------------------------------
+Read `AGENTS.md`, `SPEC.md`, `.agents/skills/ui-craft/SKILL.md`, and `.agents/skills/print-layouts/SKILL.md`.
+
+Complete the final build of **Oathwell Academy**:
+1. Implement EVERY Principal Portal checkbox in `SPEC.md` (`/principal`: Class 3–8 CBSE Syllabus Pace Tracker + section comparison, Mon–Sat Weekly Lab Timetable Heatmap + Substitute Audit Log, 1-click A4 Printable Monthly AI Lab ROI PDF, and PTM Live Demo Kiosk launching the interactive lab with discreet Exit Kiosk toggle).
+2. Implement EVERY Super Admin Portal checkbox in `SPEC.md` (`/admin`: School Lifecycle Manager with Grade & AI/CT toggles, 6-Digit Pairing Code generator + `PC-01`–`PC-25` Device Health Monitor, 1-click A4 Printable School Onboarding Kit with logins + pairing code + 25 cut-out desk stickers, and isolated Activity Testing Sandbox).
+3. Polish all empty states, transitions, responsive breakpoints, and zero-console-error navigation across all 4 portals.
+4. Write a clean executive root `README.md` (overview, demo credentials table, local dev, Vercel deploy, 2-window live sync demo script) and create `docs/workflow/ARCHITECTURE.md`, `docs/workflow/CLASSROOM_WORKFLOW.md`, and `docs/workflow/ACTIVITY_PLUGIN_SDK.md`.
+
+Run `npx tsc --noEmit && npm run build` and verify a clean Vercel-ready production bundle.

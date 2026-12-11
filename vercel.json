@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/lab.html",
+      "destination": "/lab.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
