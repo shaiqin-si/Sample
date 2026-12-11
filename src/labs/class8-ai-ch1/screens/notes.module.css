@@ -1,0 +1,31 @@
+.count { font-size: 13.5px; font-weight: 800; color: var(--muted); }
+.body { display: grid; grid-template-columns: minmax(210px, 27%) minmax(0, 1fr); gap: 14px; min-height: 0; }
+.list { display: grid; grid-template-rows: repeat(11, minmax(0, 62px)); align-content: start; gap: 5px; min-height: 0; }
+.tab { display: flex; align-items: center; gap: 8px; min-height: 0; padding: 0 9px; border-radius: 10px; border: 1px solid var(--line); border-left: 4px solid var(--c);
+  background: #fff; font: inherit; text-align: left; cursor: pointer; overflow: hidden; transition: box-shadow .15s, background .15s; }
+.tab:hover { box-shadow: 0 2px 8px rgba(15, 23, 42, .12); }
+.tab:focus-visible { outline: 3px solid var(--brand-500, #3b82f6); outline-offset: 1px; }
+.on { background: color-mix(in srgb, var(--c) 12%, #fff); border-color: var(--c); }
+.thumb { width: clamp(24px, 4.2vh, 38px); height: clamp(24px, 4.2vh, 38px); border-radius: 7px; overflow: hidden; flex: none; }
+.thumb :global(.img), .big :global(.img) { object-fit: cover; }
+.t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.t b { font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab .t b { font-size: 13px; }
+.num { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.lockIc { color: var(--muted); flex: none; }
+.locked .thumb, .locked .big { filter: grayscale(1); opacity: .7; }
+.tab.locked { background: #f8fafc; }
+.tab.locked.on { background: #eef2f7; }
+.card { min-height: 0; display: flex; flex-direction: column; border-radius: 16px; border: 1px solid var(--line); border-top: 5px solid var(--c); background: #fff;
+  box-shadow: var(--shadow); overflow: hidden; animation: fadeIn .3s both; }
+.hd { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line-2); flex: none; }
+.big { width: 54px; height: 54px; border-radius: 12px; overflow: hidden; flex: none; }
+.h { font-size: 20px; }
+.card ul { margin: 0; padding: 14px 22px 14px 40px; font-size: clamp(14px, 1.05vw, 17px); line-height: 1.45; color: var(--soft-ink); display: flex; flex-direction: column;
+  gap: clamp(6px, 1.4vh, 14px); min-height: 0; }
+.card ul b { color: var(--brand-700); }
+.lk { margin: auto; padding: 20px; font-size: 16px; font-weight: 700; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+/* a mission with many notes (the Exam Challenge): two columns, so the sheet never scrolls */
+.many ul { display: block; column-count: 2; column-gap: 26px; font-size: clamp(13px, .92vw, 15.5px); line-height: 1.4; }
+.many li { break-inside: avoid; margin-bottom: clamp(5px, 1.1vh, 10px); }
+@keyframes fadeIn { from { opacity: 0; } }

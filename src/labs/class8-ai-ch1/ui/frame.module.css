@@ -1,0 +1,10 @@
+.frame {height:100dvh; min-width:1024px; min-height:620px; display:flex; flex-direction:column; background:var(--page)}
+.bar {display:flex; align-items:center; gap:14px; height:56px; flex:none; padding:0 22px; border-bottom:1px solid var(--line); background:white; font-size:14px; font-weight:750}
+.bar > svg {color:var(--brand-700)}
+.title {flex:1;line-height:1.2}
+.title small {color:var(--muted);font-weight:800;letter-spacing:.06em;font-size:10px;text-transform:uppercase}
+.title h1 {font:600 17px var(--display)}
+.bar progress {height:7px;width:90px;accent-color:var(--brand-600)}
+.bar b {display:inline-flex;align-items:center;gap:6px;color:var(--brand-700);background:var(--brand-50);padding:6px 12px;border-radius:7px}
+.content {flex:1; min-height:0; padding:12px}
+@media(max-width:1024px),(max-height:620px) { :global(body) {overflow:auto} }

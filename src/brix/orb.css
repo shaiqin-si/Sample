@@ -1,0 +1,219 @@
+/* BRIX Smart Orb: a dark glass ball with a glowing rim, two eyes and a face that shows how the helper "feels".
+   Drawn in SVG + CSS (no pictures). BRIX teal/green is the base; purple = thinking, gold = success, amber = encouragement / needs attention,
+   calm slate = oops (never harsh red). Light screens get a soft coloured shadow; dark spots (login) get the full glow.
+   Everything starts with "sorb" so nothing else in the app is touched. Motion stops when the computer asks for less motion. */
+@property --sa { syntax: '<color>'; inherits: true; initial-value: #2dd4bf; }
+@property --sb { syntax: '<color>'; inherits: true; initial-value: #1fa98e; }
+@property --sc { syntax: '<color>'; inherits: true; initial-value: #60a5fa; }
+@property --seye { syntax: '<color>'; inherits: true; initial-value: #99f6e4; }
+
+.sorb-wrap { --sa: #2dd4bf; --sb: #1fa98e; --sc: #60a5fa; --seye: #99f6e4; --spin: 16s; --lx: 0px; --ly: 0px; --sx: 0px; --sy: 0px; --hov: 0; --lean: 0deg; --ny: 0px;
+  position: relative; display: inline-block; flex: none; line-height: 0; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: --sa .6s, --sb .6s, --sc .6s, --seye .6s; }
+.sorb-wrap[data-stage] { display: flex; width: 100%; align-items: center; justify-content: center; padding: 10px 6px 4px; border-radius: 18px;
+  background: radial-gradient(circle at 50% 38%, #e2f6f1 0%, #fff 74%); border: 1px solid #cfe6e1; }
+.sorb-wrap[data-stage][data-tone=dark] { background: radial-gradient(circle at 50% 30%, #14224a 0%, #060a1a 80%); border-color: #1b2742; }
+
+/* the feelings: colours */
+.sorb-wrap[data-s=listening] { --sa: #34d399; --sb: #2dd4bf; --sc: #22d3ee; --seye: #bbf7d0; --spin: 9s; }
+.sorb-wrap[data-s=thinking] { --sa: #a855f7; --sb: #d946ef; --sc: #60a5fa; --seye: #f0abfc; --spin: 2.6s; --sx: -8px; --sy: -10px; }
+.sorb-wrap[data-s=speaking] { --sa: #2dd4bf; --sb: #60a5fa; --sc: #fde68a; --seye: #99f6e4; --spin: 7s; }
+.sorb-wrap[data-s=happy] { --sa: #facc15; --sb: #34d399; --sc: #22d3ee; --seye: #fde68a; --spin: 6s; }
+.sorb-wrap[data-s=oops] { --sa: #64748b; --sb: #60a5fa; --sc: #94a3b8; --seye: #93c5fd; --spin: 30s; --sy: 6px; }
+.sorb-wrap[data-s=curious] { --sa: #2dd4bf; --sb: #34d399; --sc: #60a5fa; --seye: #ccfbf1; --spin: 10s; --sx: 7px; --sy: -5px; }
+.sorb-wrap[data-s=sleepy] { --sa: #4b6b8a; --sb: #3b4f7a; --sc: #5b5b8a; --seye: #7c93b8; --spin: 40s; --sy: 6px; }
+.sorb-wrap[data-s=celebrating] { --sa: #f472b6; --sb: #facc15; --sc: #34d399; --seye: #fde047; --spin: 3.5s; }
+.sorb-wrap[data-s=alert] { --sa: #f59e0b; --sb: #fb923c; --sc: #f97316; --seye: #fde68a; --spin: 5s; }
+.sorb-wrap[data-s=encouraging] { --sa: #fbbf24; --sb: #fb923c; --sc: #fde68a; --seye: #fef3c7; --spin: 10s; }
+.sorb-wrap[data-s=excited] { --sa: #34d399; --sb: #fde047; --sc: #67e8f9; --seye: #fef08a; --spin: 2.4s; }
+.sorb-wrap[data-s=proud] { --sa: #fbbf24; --sb: #2dd4bf; --sc: #fef3c7; --seye: #fef3c7; --spin: 7s; }
+.sorb-wrap[data-s=pointing] { --sa: #2dd4bf; --sb: #38bdf8; --sc: #a7f3d0; --seye: #99f6e4; --spin: 9s; --sx: 12px; }
+
+.sorb { display: block; overflow: hidden; }
+.sorb[data-mode=full] { overflow: visible; }
+.sorb * { transform-box: view-box; }
+.sorb .spin { transform-origin: 200px 190px; animation: sorb-spin var(--spin) linear infinite; }
+.sorb .spin.rev { animation-direction: reverse; animation-duration: calc(var(--spin) * 1.6); }
+.sorb .slow { transform-origin: 200px 190px; animation: sorb-spin 60s linear infinite; }
+.sorb .orbg { transform-origin: 200px 330px; animation: sorb-float 4.2s ease-in-out infinite; transition: scale .25s cubic-bezier(.3, 1.6, .5, 1); }
+/* the body leans a little toward where BRIX looks; the face (and goggles or glasses) move with the eyes and dip for a nod */
+.sorb .shift { transform: translate(calc(var(--lx) * .3), calc(var(--ly) * .3)) rotate(var(--lean)); transform-origin: 200px 190px; transition: transform .25s ease-out; }
+.sorb .face, .sorb .acc-eyes { transform: translate(calc(var(--lx) + var(--sx)), calc(var(--ly) + var(--sy) + var(--ny))); transition: transform .3s ease-out; }
+.sorb .roll { transform-origin: 200px 190px; }
+.sorb .spec { transform: translate(calc(var(--lx) * -.25), calc(var(--ly) * -.25)); transition: transform .25s ease-out; }
+.sorb .halo { fill: var(--sa); opacity: calc(.3 + var(--hov) * .3); transition: opacity .2s; }
+.sorb-wrap[data-tone=light] .halo { opacity: calc(.2 + var(--hov) * .22); }
+.sorb .shadowe { fill: var(--sa); opacity: .26; display: none; }
+.sorb-wrap[data-tone=light] .shadowe { display: inline; }
+.sorb-wrap[data-tone=light] .floor .glowe { display: none; }
+.sorb-wrap[data-tone=light] .ring { stroke-opacity: .55; }
+.sorb-wrap[data-tone=light] .dotted { stroke: #94a3b8; stroke-opacity: .55; }
+
+/* body moves */
+.sorb-wrap[data-s=happy] .orbg, .sorb-wrap[data-s=excited] .orbg, .sorb-wrap[data-s=proud] .orbg { animation: sorb-hop .85s ease-in-out infinite; }
+.sorb-wrap[data-s=excited] .orbg { animation-duration: .55s; }
+.sorb-wrap[data-s=celebrating] .orbg { animation: sorb-hop .6s ease-in-out infinite; }
+.sorb-wrap[data-s=alert] .orbg { animation: sorb-hop 1.1s ease-in-out infinite; }
+.sorb-wrap[data-s=oops] .orbg { animation: sorb-shake .9s ease-out 1; }
+.sorb-wrap[data-s=sleepy] .orbg { animation: sorb-float 6.5s ease-in-out infinite; filter: brightness(.82); }
+.sorb-wrap[data-s=curious] .orbg { rotate: 8deg; }
+.sorb-wrap.press .orbg { scale: .95; }
+.sorb-wrap.squint .orbg { animation: sorb-hop .5s ease-in-out 1; }
+
+/* faces */
+.sorb .eyes, .sorb .mouth, .sorb .x, .sorb .sbars, .sorb .dots { display: none; }
+.sorb .eye { transform-box: fill-box; transform-origin: center; transition: transform .07s ease-in-out; }
+.sorb .star { transform-box: fill-box; transform-origin: center; animation: sorb-spin 3s linear infinite; }
+.sorb-wrap.press .eye { transform: scaleY(.6); }
+.sorb-wrap.blink .eye { transform: scaleY(.1); }   /* the blink is timed in Orb.tsx, like a person: every 2 to 6 s, sometimes twice */
+.sorb-wrap:is([data-s=idle], [data-s=speaking], [data-s=alert], [data-s=encouraging], [data-s=pointing]) .e-n { display: inline; }
+.sorb-wrap[data-s=thinking] .e-up, .sorb-wrap[data-s=oops] .e-sad, .sorb-wrap[data-s=sleepy] .e-half, .sorb-wrap[data-s=celebrating] .e-star { display: inline; }
+.sorb-wrap:is([data-s=curious], [data-s=listening], [data-s=excited]) .e-wide { display: inline; }
+.sorb-wrap:is([data-s=happy], [data-s=proud]) .e-happy, .sorb-wrap.squint .e-happy { display: inline; }
+.sorb-wrap.squint .eyes:not(.e-happy) { display: none !important; }
+.sorb-wrap:is([data-s=idle], [data-s=pointing], [data-s=encouraging]) .m-soft, .sorb-wrap.squint .m-soft { display: inline; }
+.sorb-wrap:is([data-s=happy], [data-s=proud], [data-s=excited]) .m-smile { display: inline; }
+.sorb-wrap[data-s=celebrating] .m-grin { display: inline; }
+.sorb-wrap[data-s=curious] .m-o { display: inline; }
+.sorb-wrap[data-s=oops] .m-frown { display: inline; }
+.sorb-wrap[data-s=thinking] .m-flat { display: inline; }
+.sorb-wrap[data-s=speaking] .m-talk { display: inline; }
+/* talking: the talking mouth takes the place of the usual mouth, except in sad, sleepy, silly or busy faces */
+.sorb-wrap[data-talking]:not(:is([data-s=oops], [data-s=comfort], [data-s=sleepy], [data-s=yawn], [data-s=dizzy], [data-s=laugh], [data-s=confused], [data-s=surprised], [data-s=thinking], [data-s=celebrating], [data-s=dance], [data-s=listening], [data-s=speaking])) .mouth:not(.m-talk) { display: none !important; }
+.sorb-wrap[data-talking]:not(:is([data-s=oops], [data-s=comfort], [data-s=sleepy], [data-s=yawn], [data-s=dizzy], [data-s=laugh], [data-s=confused], [data-s=surprised], [data-s=thinking], [data-s=celebrating], [data-s=dance], [data-s=listening], [data-s=speaking])) .m-talk { display: inline !important; }
+.sorb-wrap:is([data-s=listening], [data-s=speaking]) .sbars { display: inline; }
+.sorb-wrap[data-s=thinking] .dots { display: inline; animation: sorb-spin 1.8s linear infinite; transform-origin: 200px 190px; }
+.sorb-wrap:is([data-s=happy], [data-s=excited], [data-s=celebrating]) .x-spark { display: inline; }
+.sorb-wrap[data-s=proud] .x-crown { display: inline; }
+.sorb-wrap[data-s=curious] .x-q { display: inline; }
+.sorb-wrap[data-s=sleepy] .x-zzz { display: inline; }
+.sorb-wrap[data-s=alert] .x-badge[data-has="1"] { display: inline; }
+.sorb-wrap[data-s=celebrating] .x-conf { display: inline; }
+.sorb-wrap[data-s=oops] .x-drop { display: inline; }
+.sorb-wrap[data-s=pointing] .x-target { display: inline; }
+.sorb .x-spark .sp { transform-box: fill-box; transform-origin: center; animation: sorb-pop 1.3s ease-in-out infinite; }
+.sorb .x-spark .sp:nth-child(2) { animation-delay: .3s; } .sorb .x-spark .sp:nth-child(3) { animation-delay: .6s; } .sorb .x-spark .sp:nth-child(4) { animation-delay: .9s; }
+.sorb .x-q, .sorb .x-badge, .sorb .x-crown { animation: sorb-bob 1.6s ease-in-out infinite; }
+.sorb .x-zzz { animation: sorb-zz 2.6s ease-in-out infinite; }
+.sorb .x-drop { animation: sorb-drip 1.6s ease-in infinite; }
+.sorb .x-conf rect { animation: sorb-fall 2.1s linear infinite; }
+.sorb .x-target .tg { transform-box: fill-box; transform-origin: center; animation: sorb-tgt 1.4s ease-in-out infinite; }
+.sorb .ring { transform-box: fill-box; transform-origin: center; animation: sorb-ring 3.2s ease-in-out infinite; }
+.sorb .ring:nth-of-type(2) { animation-delay: .5s; } .sorb .ring:nth-of-type(3) { animation-delay: 1s; }
+.sorb-wrap:is([data-s=listening], [data-s=speaking]) .ring { animation-duration: 1.4s; }
+.sorb .rip { transform-box: fill-box; transform-origin: center; animation: sorb-rip .9s ease-out forwards; fill: none; stroke: var(--sa); stroke-width: 4; }
+.sorb .sb { transform-box: fill-box; transform-origin: center; }
+.sorb[data-mode=mid] .outer, .sorb[data-mode=mini] .outer, .sorb[data-mode=mini] .floor, .sorb[data-mode=mid] .ring.r3 { display: none; }
+
+@keyframes sorb-spin { to { transform: rotate(360deg); } }
+@keyframes sorb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes sorb-hop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-22px); } 60% { transform: translateY(0); } }
+@keyframes sorb-shake { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-12px); } 30% { transform: translateX(11px); } 45% { transform: translateX(-8px); } 60% { transform: translateX(5px); } }
+@keyframes sorb-pop { 0%, 100% { transform: scale(.2) rotate(0); opacity: 0; } 45% { transform: scale(1.1) rotate(25deg); opacity: 1; } 70% { transform: scale(.9) rotate(40deg); opacity: 1; } }
+@keyframes sorb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes sorb-zz { 0% { transform: translate(0, 10px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(18px, -34px); opacity: 0; } }
+@keyframes sorb-drip { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(54px); opacity: 0; } }
+@keyframes sorb-fall { 0% { transform: translateY(-10px) rotate(0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateY(300px) rotate(540deg); opacity: 0; } }
+@keyframes sorb-ring { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.07); opacity: .45; } }
+@keyframes sorb-rip { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes sorb-tgt { 0%, 100% { transform: scale(.85); } 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .sorb *, .sorb-wrap { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; } }
+
+/* ============ 16 more feelings ============ */
+.sorb-wrap[data-s=idea] { --sa: #facc15; --sb: #fde047; --sc: #2dd4bf; --seye: #fef9c3; --spin: 6s; }
+.sorb-wrap[data-s=laugh] { --sa: #facc15; --sb: #34d399; --sc: #22d3ee; --seye: #fde68a; --spin: 3s; }
+.sorb-wrap[data-s=wink] { --sa: #2dd4bf; --sb: #34d399; --sc: #60a5fa; --seye: #99f6e4; --spin: 10s; }
+.sorb-wrap[data-s=surprised] { --sa: #f0abfc; --sb: #38bdf8; --sc: #facc15; --seye: #fef9c3; --spin: 4s; }
+.sorb-wrap[data-s=confused] { --sa: #a78bfa; --sb: #60a5fa; --sc: #94a3b8; --seye: #c4b5fd; --spin: 14s; }
+.sorb-wrap[data-s=dizzy] { --sa: #a855f7; --sb: #38bdf8; --sc: #f0abfc; --seye: #e9d5ff; --spin: 1.6s; }
+.sorb-wrap[data-s=focused] { --sa: #1fa98e; --sb: #38bdf8; --sc: #146e5f; --seye: #5eead4; --spin: 12s; }
+.sorb-wrap[data-s=shy] { --sa: #f9a8d4; --sb: #fda4af; --sc: #fde68a; --seye: #fbcfe8; --spin: 18s; --sx: -9px; --sy: 8px; }
+.sorb-wrap[data-s=working] { --sa: #38bdf8; --sb: #2dd4bf; --sc: #a78bfa; --seye: #7dd3fc; --spin: 2s; }
+.sorb-wrap[data-s=tick] { --sa: #22c55e; --sb: #34d399; --sc: #86efac; --seye: #bbf7d0; --spin: 6s; }
+.sorb-wrap[data-s=yawn] { --sa: #60a5fa; --sb: #818cf8; --sc: #94a3b8; --seye: #bfdbfe; --spin: 24s; }
+.sorb-wrap[data-s=hello] { --sa: #2dd4bf; --sb: #1fa98e; --sc: #fde68a; --seye: #99f6e4; --spin: 6s; }
+.sorb-wrap[data-s=comfort] { --sa: #fda4af; --sb: #fbbf24; --sc: #fde68a; --seye: #fecdd3; --spin: 16s; }
+.sorb-wrap[data-s=dance] { --sa: #f472b6; --sb: #a78bfa; --sc: #2dd4bf; --seye: #fbcfe8; --spin: 3s; }
+.sorb-wrap[data-s=medal] { --sa: #fbbf24; --sb: #f59e0b; --sc: #fde68a; --seye: #fef3c7; --spin: 4s; }
+
+.sorb-wrap:is([data-s=curious], [data-s=listening], [data-s=excited], [data-s=idea], [data-s=surprised]) .e-wide { display: inline; }
+.sorb-wrap:is([data-s=happy], [data-s=proud], [data-s=tick], [data-s=dance], [data-s=comfort]) .e-happy { display: inline; }
+.sorb-wrap:is([data-s=sleepy], [data-s=yawn]) .e-half { display: inline; }
+.sorb-wrap:is([data-s=celebrating], [data-s=medal]) .e-star { display: inline; }
+.sorb-wrap[data-s=laugh] .e-laugh, .sorb-wrap:is([data-s=wink], [data-s=hello]) .e-wink,
+.sorb-wrap[data-s=dizzy] .e-dizzy, .sorb-wrap[data-s=confused] .e-conf, .sorb-wrap:is([data-s=focused], [data-s=working]) .e-focus, .sorb-wrap[data-s=shy] .e-shy { display: inline; }
+.sorb-wrap:is([data-s=shy]) .m-soft { display: inline; }
+.sorb-wrap:is([data-s=happy], [data-s=proud], [data-s=excited], [data-s=tick], [data-s=comfort], [data-s=dance], [data-s=medal], [data-s=wink], [data-s=hello]) .m-smile { display: inline; }
+.sorb-wrap:is([data-s=celebrating], [data-s=laugh]) .m-grin { display: inline; }
+.sorb-wrap:is([data-s=curious], [data-s=surprised], [data-s=idea]) .m-o { display: inline; }
+.sorb-wrap:is([data-s=confused], [data-s=dizzy]) .m-wavy { display: inline; }
+.sorb-wrap:is([data-s=focused], [data-s=working]) .m-flat { display: inline; }
+.sorb-wrap[data-s=yawn] .m-yawn { display: inline; }
+.sorb-wrap[data-s=shy] .x-blush { display: inline; }
+.sorb-wrap:is([data-s=happy], [data-s=excited], [data-s=celebrating], [data-s=dance], [data-s=hello], [data-s=laugh], [data-s=medal]) .x-spark { display: inline; }
+.sorb-wrap[data-s=idea] .x-bulb { display: inline; }
+.sorb-wrap[data-s=tick] .x-tick { display: inline; }
+.sorb-wrap[data-s=dance] .x-notes { display: inline; }
+.sorb-wrap[data-s=medal] .x-medal { display: inline; }
+.sorb-wrap[data-s=working] .x-working { display: inline; }
+.sorb-wrap[data-s=dizzy] .x-dizzy { display: inline; }
+.sorb-wrap:is([data-s=curious], [data-s=confused]) .x-q { display: inline; }
+
+.sorb .swirl { transform-box: fill-box; transform-origin: center; animation: sorb-spin .9s linear infinite; }
+.sorb .beat { transform-box: fill-box; transform-origin: center; animation: sorb-beat .8s ease-in-out infinite; }
+.sorb .yawn { animation: sorb-yawn 2.2s ease-in-out infinite; }
+.sorb .wk { transform-origin: 200px 190px; animation: sorb-spin 1.1s linear infinite; }
+.sorb .dz { transform-origin: 200px 90px; animation: sorb-spin 1.4s linear infinite; }
+.sorb .nt { transform-box: fill-box; transform-origin: center; animation: sorb-bob .7s ease-in-out infinite; } .sorb .nt.n2 { animation-delay: .35s; }
+.sorb .x-bulb, .sorb .x-tick, .sorb .x-medal { animation: sorb-popin .5s cubic-bezier(.3, 1.6, .5, 1) both; transform-box: fill-box; transform-origin: center; }
+
+/* body moves for the new feelings */
+.sorb-wrap[data-s=laugh] .orbg { animation: sorb-laugh .35s ease-in-out infinite; }
+.sorb-wrap[data-s=dance] .orbg { animation: sorb-dance .7s ease-in-out infinite; }
+.sorb-wrap[data-s=surprised] .orbg { animation: sorb-jump .5s ease-out 1; }
+.sorb-wrap:is([data-s=wink], [data-s=hello], [data-s=idea]) .orbg { animation: sorb-hop .7s ease-in-out 2; }
+.sorb-wrap[data-s=dizzy] .orbg { animation: sorb-wobble 1.1s ease-in-out infinite; }
+.sorb-wrap[data-s=yawn] .orbg { animation: sorb-stretch 2.2s ease-in-out infinite; }
+.sorb-wrap[data-s=medal] .orbg { animation: sorb-medal 1.1s ease-in-out infinite; transform-origin: 200px 190px; }
+.sorb-wrap[data-s=shy] .orbg { rotate: -6deg; translate: -8px 0; }
+.sorb-wrap[data-s=focused] .orbg { scale: 1.04; }
+.sorb-wrap[data-s=comfort] .orbg { animation: sorb-sway 2.4s ease-in-out infinite; }
+.sorb-wrap[data-s=tick] .orbg { animation: sorb-pulse .5s ease-out 1; }
+.sorb-wrap[data-s=confused] .orbg { animation: sorb-tilt 1.6s ease-in-out infinite; }
+.sorb-wrap[data-s=working] .orbg { animation: sorb-float 2s ease-in-out infinite; }
+@keyframes sorb-beat { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.1); } 60% { transform: scale(1.04); } }
+@keyframes sorb-yawn { 0%, 100% { transform: scaleY(.3); } 45% { transform: scaleY(1.15); } }
+@keyframes sorb-popin { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes sorb-laugh { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-6px) rotate(-3deg); } 75% { transform: translateY(-6px) rotate(3deg); } }
+@keyframes sorb-dance { 0%, 100% { transform: translateX(-12px) rotate(-6deg); } 50% { transform: translateX(12px) rotate(6deg); } }
+@keyframes sorb-jump { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-26px) scale(.97, 1.04); } 100% { transform: translateY(0) scale(1); } }
+@keyframes sorb-wobble { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes sorb-stretch { 0%, 100% { transform: scale(1); } 45% { transform: scale(.97, 1.06); } }
+@keyframes sorb-medal { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.12); } }
+@keyframes sorb-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes sorb-pulse { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes sorb-tilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+/* ============ play (kept last so it wins over the feelings above) ============ */
+/* press and hold: BRIX squishes down with happy closed eyes, then bounces back when let go */
+.sorb-wrap.squish .orbg { scale: 1.1 .86; }
+.sorb-wrap.squish .eyes:not(.e-happy) { display: none !important; }
+.sorb-wrap.squish .e-happy { display: inline; }
+.sorb-wrap.boing .orbg { animation: sorb-boing .6s ease-out 1; }
+/* double-click: the face rolls once round the ball (the shine stays, like a real rolling ball) */
+.sorb-wrap.spin360 .roll { animation: sorb-roll .8s cubic-bezier(.45, 0, .25, 1) 1; }
+@keyframes sorb-boing { 0% { scale: 1.1 .86; } 35% { scale: .93 1.08; } 65% { scale: 1.03 .98; } 100% { scale: 1 1; } }
+@keyframes sorb-roll { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+/* ============ costumes (drawn, no emoji) ============ */
+/* each sits in its own place: hats on top (x 128-272), the headband above the eyes, goggles / glasses / magnifier on the eyes.
+   The signs at the top right (?, bulb, tick, badge) start at x 288, so nothing covers them. A hat steps aside for the crown
+   and the dizzy stars; with the headband the sweat drop is not shown (it would fall over the band). */
+.sorb .acc { transform-box: fill-box; transform-origin: center; animation: sorb-accin .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.sorb-wrap:is([data-s=proud], [data-s=dizzy]) .acc-top { display: none; }
+.sorb[data-acc=brow] .x-drop { display: none !important; }
+/* with a hat or headband on, the signs at the top right sit a little further out and the curious head-tilt is half as big,
+   so a hat never touches them (checked with every face, at the highest jump and leaning right) */
+.sorb:is([data-acc=top], [data-acc=brow]) :is(.x-q, .x-bulb, .x-tick, .x-badge, .x-medal, .x-drop, .x-zzz) { translate: 12px -8px; }
+.sorb-wrap[data-s=curious] .sorb[data-acc=top] .orbg { rotate: 4deg; }
+@keyframes sorb-accin { from { scale: .2; opacity: 0; } to { scale: 1; opacity: 1; } }

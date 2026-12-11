@@ -1,0 +1,64 @@
+.coach-tools {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  color: #1e2b3a;
+  font:
+    600 13px/1.45 'Nunito Variable',
+    sans-serif;
+}
+.coach-action,
+.coach-gloss summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px;
+  border: 1px solid #bfdcd4;
+  border-radius: 8px;
+  background: #e9f8f5;
+  color: #146e5f;
+  font:
+    800 13px 'Nunito Variable',
+    sans-serif;
+  cursor: pointer;
+}
+.coach-gloss summary {
+  background: white;
+  border-color: #dbe3ea;
+  list-style: none;
+}
+.coach-hint,
+.term-tip {
+  padding: 10px;
+  background: #f4f8f8;
+  border-radius: 7px;
+}
+.coach-hint b,
+.term-tip b {
+  color: #146e5f;
+}
+.coach-hint p,
+.term-tip p {
+  margin: 2px 0 5px;
+}
+.term-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0;
+}
+.term-buttons button {
+  font:
+    700 12px 'Nunito Variable',
+    sans-serif;
+  border: 1px solid #c8dcd6;
+  background: white;
+  color: #146e5f;
+  padding: 4px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.term-buttons button[aria-expanded='true'] {
+  background: #cdeee7;
+}

@@ -1,0 +1,48 @@
+/* BRIX panel + activity panel (layout preview v3). */
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+
+/* BRIX */
+.guide { padding: 14px; gap: 10px; }
+.orbBox { position: relative; flex: 0 1 auto; min-height: 64px; height: clamp(96px, 22vh, 250px); display: grid; place-items: center; border-radius: 14px; border: 1px solid var(--brand-100);
+  background: radial-gradient(ellipse at 50% 40%, #fff 0%, #f1faf8 55%, #e6f4f1 100%); overflow: hidden; }
+.who { text-align: center; font-weight: 900; font-size: 15px; letter-spacing: .02em; margin-top: -2px; }
+.speech { position: relative; flex: 0 1 auto; min-height: 48px; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--line); background: #fff; font-size: 15px; line-height: 1.5; font-weight: 600;
+  color: var(--soft-ink); box-shadow: var(--shadow); animation: speechIn .3s cubic-bezier(.2, .9, .3, 1.2); overflow: auto; overscroll-behavior: contain; }
+.speech::before { content: ""; position: absolute; left: 50%; top: -8px; width: 14px; height: 14px; margin-left: -7px; background: inherit; border-left: 1px solid; border-top: 1px solid;
+  border-color: inherit; transform: rotate(45deg); }
+.speech b { color: var(--brand-700); }
+.bad { border-color: #f3c1c1; background: #fffafa; }
+.good { border-color: var(--brand-200); background: #fbfffe; }
+@keyframes speechIn { from { opacity: 0; transform: scale(.94) translateY(6px); } }
+.term { flex: none; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); padding: 10px 12px; animation: speechIn .3s ease; }
+.tw { font-weight: 900; font-size: 14.5px; margin: 1px 0 2px; }
+.term p { font-size: 13.5px; color: var(--soft-ink); line-height: 1.4; }
+.grow { flex: 1 1 0; min-height: 0; }
+.guide > :global(.btn) { flex: none; }
+
+/* activity */
+.work { position: relative; }
+.head { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--line-2); flex: none; min-height: 54px; }
+.body { position: relative; flex: 1; min-height: 0; user-select: none; -webkit-user-select: none; display: flex; flex-direction: column; justify-content: center; padding: clamp(12px, 2vh, 24px) clamp(14px, 1.8vw, 30px);
+  transition: padding-bottom .3s ease; }
+.hasBar .body { padding-bottom: 84px; }
+.doneBar { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 14px;
+  background: #effaf6; border: 1.5px solid #9fdcc5; box-shadow: var(--shadow-2); animation: slideUp .35s cubic-bezier(.2, .9, .3, 1.15); }
+.okI { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: #fff; flex: none; }
+.tx { min-width: 0; line-height: 1.3; }
+.tx > b { display: block; color: #146c48; font-size: 15px; }
+.tx > span { font-size: 13.5px; font-weight: 600; color: var(--soft-ink); }
+.doneBar :global(.btn) { margin-left: auto; min-height: 44px; padding: 6px 20px; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(24px); } }
+
+/* short screens (about 650-760 px tall): a smaller orb, so BRIX's words and the key term fit */
+@media (max-height: 760px) {
+  .guide { gap: 8px; padding: 12px; }
+  .orbBox { height: clamp(72px, 14vh, 110px); }
+  .who { display: none; }
+  .speech { font-size: 14.5px; line-height: 1.45; padding: 9px 11px; }
+  .term { padding: 8px 10px; }
+  .term p { font-size: 13px; }
+}
+
+.guide:has(:global(.coach-tools)){overflow-y:auto;}
