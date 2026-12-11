@@ -1,0 +1,34 @@
+/* Tag hunt: the tag bar and the clickable parts of a picture or chart. */
+.bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bar[data-shake] .tags { animation: shake .4s ease; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 6px 0 10px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff;
+  font-size: 14px; font-weight: 800; color: var(--soft-ink); cursor: pointer; box-shadow: inset 4px 0 0 var(--tc); transition: background .15s, border-color .15s; }
+.tag svg { color: var(--tc); filter: saturate(1.4) brightness(.8); }
+.tag b { min-width: 30px; height: 24px; display: grid; place-items: center; border-radius: 7px; font-size: 12px; background: var(--panel); color: var(--muted); }
+.tag:hover { border-color: var(--tc); }
+.on { border-color: var(--ink); background: color-mix(in srgb, var(--tc) 30%, #fff); box-shadow: inset 4px 0 0 var(--tc), 0 0 0 3px color-mix(in srgb, var(--tc) 45%, transparent); }
+.full b { background: var(--ok); color: #fff; }
+.hint { flex: none; }
+
+/* parts: placed over a picture (absolute) or wrapped round chart bars */
+.part { position: absolute; z-index: 1; padding: 0; border: 2px solid transparent; border-radius: 12px; background: transparent; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+.inline { position: relative; z-index: auto; border-radius: 8px; }
+.part:hover { border-color: rgb(255 255 255 / .95); border-style: dashed; background: rgb(255 255 255 / .12); }
+.part:focus-visible { outline: 3px solid var(--brand-400); }
+.found, .found:hover { border: 3px solid var(--tc); border-style: solid; background: color-mix(in srgb, var(--tc) 22%, transparent); box-shadow: 0 0 0 2px rgb(255 255 255 / .8), 0 0 16px color-mix(in srgb, var(--tc) 70%, transparent);
+  cursor: default; animation: pop .35s ease; }
+.no { border-color: var(--bad) !important; border-style: solid !important; background: rgb(214 69 69 / .2) !important; }
+.glow { border: 3px solid #ffd54a; box-shadow: 0 0 18px 4px rgb(255 213 74 / .8); animation: glow .9s ease-in-out 2; }
+
+/* captions on pictures */
+.cap { position: absolute; z-index: 2; padding: 2px 7px; border-radius: 7px; font-size: clamp(10px, .78vw, 13px); font-weight: 800; line-height: 1.25; color: var(--ink); background: rgb(255 255 255 / .9);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .2); pointer-events: none; white-space: nowrap; }
+.cap b { color: var(--brand-700); }
+.capWrap { white-space: normal; }
+.capBig { width: auto; padding: 0; background: none; box-shadow: none; text-align: center; color: #3a2a00; font-family: var(--display); font-size: 5.6cqw; font-weight: 700; line-height: 1.05; white-space: normal; }
+.capBig b { color: #c2283f; display: block; font-size: 1.25em; }
+
+@keyframes pop { 40% { transform: scale(1.04); } }
+@keyframes glow { 50% { box-shadow: 0 0 28px 8px rgb(255 213 74 / .95); } }
+@keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }

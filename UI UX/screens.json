@@ -1,0 +1,176 @@
+[
+ {
+  "file": "login.html",
+  "title": "Login (role tabs + developer login)",
+  "group": "Login & logout",
+  "note": "Log out from any portal returns here. There is no separate logout page."
+ },
+ {
+  "file": "login-error.html",
+  "title": "Login: wrong password",
+  "group": "Login & logout",
+  "note": "BRIX looks confused; red error line."
+ },
+ {
+  "file": "student-dashboard.html",
+  "title": "Dashboard",
+  "group": "student",
+  "note": ""
+ },
+ {
+  "file": "student-labs.html",
+  "title": "Labs & Missions",
+  "group": "student",
+  "note": ""
+ },
+ {
+  "file": "student-syllabus.html",
+  "title": "Syllabus",
+  "group": "student",
+  "note": ""
+ },
+ {
+  "file": "student-achievements.html",
+  "title": "Achievements",
+  "group": "student",
+  "note": ""
+ },
+ {
+  "file": "student-meet-brix.html",
+  "title": "Meet BRIX",
+  "group": "student",
+  "note": ""
+ },
+ {
+  "file": "teacher-dashboard.html",
+  "title": "Dashboard",
+  "group": "teacher",
+  "note": ""
+ },
+ {
+  "file": "teacher-classes.html",
+  "title": "My Classes",
+  "group": "teacher",
+  "note": ""
+ },
+ {
+  "file": "teacher-curriculum.html",
+  "title": "Curriculum & Labs",
+  "group": "teacher",
+  "note": ""
+ },
+ {
+  "file": "teacher-solutions.html",
+  "title": "Solutions",
+  "group": "teacher",
+  "note": ""
+ },
+ {
+  "file": "teacher-syllabus.html",
+  "title": "Syllabus",
+  "group": "teacher",
+  "note": ""
+ },
+ {
+  "file": "teacher-live-monitor.html",
+  "title": "Live Monitor",
+  "group": "teacher",
+  "note": ""
+ },
+ {
+  "file": "teacher-meet-brix.html",
+  "title": "Meet BRIX",
+  "group": "teacher",
+  "note": ""
+ },
+ {
+  "file": "principal-overview.html",
+  "title": "Overview",
+  "group": "principal",
+  "note": ""
+ },
+ {
+  "file": "principal-staff-classes.html",
+  "title": "Staff & Classes",
+  "group": "principal",
+  "note": ""
+ },
+ {
+  "file": "principal-topic-coverage.html",
+  "title": "Topic Coverage",
+  "group": "principal",
+  "note": ""
+ },
+ {
+  "file": "principal-lab-reports.html",
+  "title": "Lab Reports",
+  "group": "principal",
+  "note": ""
+ },
+ {
+  "file": "principal-syllabus.html",
+  "title": "Syllabus",
+  "group": "principal",
+  "note": ""
+ },
+ {
+  "file": "principal-meet-brix.html",
+  "title": "Meet BRIX",
+  "group": "principal",
+  "note": ""
+ },
+ {
+  "file": "admin-dashboard.html",
+  "title": "Dashboard",
+  "group": "admin",
+  "note": ""
+ },
+ {
+  "file": "admin-school-settings.html",
+  "title": "School settings",
+  "group": "admin",
+  "note": ""
+ },
+ {
+  "file": "admin-demo-data.html",
+  "title": "Demo data",
+  "group": "admin",
+  "note": ""
+ },
+ {
+  "file": "admin-backup-restore.html",
+  "title": "Backup & restore",
+  "group": "admin",
+  "note": ""
+ },
+ {
+  "file": "admin-activity-testing.html",
+  "title": "Activity testing",
+  "group": "admin",
+  "note": ""
+ },
+ {
+  "file": "admin-meet-brix.html",
+  "title": "Meet BRIX",
+  "group": "admin",
+  "note": ""
+ },
+ {
+  "file": "student-ask-brix.html",
+  "title": "Ask BRIX drawer",
+  "group": "student",
+  "note": "Ready-made questions; answers are written by the team, not AI."
+ },
+ {
+  "file": "student-lab-frame.html",
+  "title": "Lab frame (activity removed)",
+  "group": "student",
+  "note": "Full-screen workspace: step bar, stars, docked BRIX. The activity area is blanked on purpose."
+ },
+ {
+  "file": "student-dashboard-menu-collapsed.html",
+  "title": "Dashboard with the menu collapsed (Ctrl + B)",
+  "group": "student",
+  "note": ""
+ }
+]

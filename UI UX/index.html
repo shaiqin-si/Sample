@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oathwell Academy · UI/UX design pack</title>
+<style>
+@font-face { font-family: "Nunito Variable"; font-weight: 200 1000; src: url("assets/lib/nunito-latin-wght-normal.woff2") format("woff2"); }
+:root { --brand-50:#e9f8f5; --brand-200:#9fdccf; --brand-500:#1fa98e; --brand-700:#146e5f; --brand-deep:#0b4a41; --ink:#1e2b3a; --muted:#5b6b7c; --line:#dbe3ea; --page:#eaf0f5; --panel:#f6f9fb; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 "Nunito Variable", "Segoe UI", system-ui, sans-serif; }
+header { background: linear-gradient(135deg, #2bb497, var(--brand-deep)); color: #fff; padding: 36px 48px 32px; }
+header h1 { margin: 0 0 6px; font-size: 32px; font-weight: 900; }
+header p { margin: 0; max-width: 820px; opacity: .92; }
+header nav { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+header nav a { color: #fff; background: #ffffff26; border: 1px solid #ffffff40; padding: 6px 14px; border-radius: 99px; font-weight: 800; text-decoration: none; font-size: 14px; }
+main { padding: 28px 48px 60px; max-width: 1600px; }
+section { margin-bottom: 36px; }
+h2 { margin: 0; font-size: 22px; font-weight: 900; }
+section > p { margin: 2px 0 14px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.tile { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; box-shadow: 0 1px 2px rgb(30 43 58 / .06), 0 4px 14px rgb(30 43 58 / .06); transition: transform .15s, box-shadow .15s; }
+.tile:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgb(30 43 58 / .12); }
+.tile img { width: 100%; aspect-ratio: 1366 / 768; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--panel); }
+.tile > span { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
+.tile b { font-weight: 900; }
+.tile small { color: var(--muted); font-size: 13.5px; }
+.tile em { font-style: normal; font-size: 12px; color: var(--brand-700); font-weight: 700; margin-top: 4px; }
+.hd { text-decoration: underline; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+</style></head>
+<body>
+<header><h1>Oathwell Academy · UI/UX design pack</h1>
+<p>Every screen a user sees, as a snapshot of the real app (December 2026). Click a card to open the screen in your browser: it looks
+exactly like the app, and the menu and portal links take you to the other screens. Buttons and forms don't work in a snapshot.
+Lab activities are left out on purpose; only the lab frame is shown. Read <b>README.md</b> and <b>DESIGN_GUIDE.md</b> first.</p>
+<nav><a href="#login">Login & logout</a><a href="#student">Student portal</a><a href="#teacher">Teacher portal</a><a href="#principal">Principal portal</a><a href="#admin">Super Admin portal</a></nav></header>
+<main><section id="login"><h2>Login & logout</h2><p>Everyone starts here. Log out from any portal comes back to this screen.</p><div class="grid"><a class="tile" href="screens/login.html"><img src="screenshots/1366x768/login.png" alt="" loading="lazy">
+<span><b>01. Login (role tabs + developer login)</b><small>Log out from any portal returns here. There is no separate logout page.</small><em>screens/login.html · <span class="hd" data-href="screenshots/1920x1080/login.png">1920 PNG</span></em></span></a><a class="tile" href="screens/login-error.html"><img src="screenshots/1366x768/login-error.png" alt="" loading="lazy">
+<span><b>02. Login: wrong password</b><small>BRIX looks confused; red error line.</small><em>screens/login-error.html · <span class="hd" data-href="screenshots/1920x1080/login-error.png">1920 PNG</span></em></span></a></div></section><section id="student"><h2>Student portal</h2><p>Class 6 student: chapters, labs, stars, medals and BRIX.</p><div class="grid"><a class="tile" href="screens/student-dashboard.html"><img src="screenshots/1366x768/student-dashboard.png" alt="" loading="lazy">
+<span><b>03. Dashboard</b><em>screens/student-dashboard.html · <span class="hd" data-href="screenshots/1920x1080/student-dashboard.png">1920 PNG</span></em></span></a><a class="tile" href="screens/student-labs.html"><img src="screenshots/1366x768/student-labs.png" alt="" loading="lazy">
+<span><b>04. Labs &amp; Missions</b><em>screens/student-labs.html · <span class="hd" data-href="screenshots/1920x1080/student-labs.png">1920 PNG</span></em></span></a><a class="tile" href="screens/student-syllabus.html"><img src="screenshots/1366x768/student-syllabus.png" alt="" loading="lazy">
+<span><b>05. Syllabus</b><em>screens/student-syllabus.html · <span class="hd" data-href="screenshots/1920x1080/student-syllabus.png">1920 PNG</span></em></span></a><a class="tile" href="screens/student-achievements.html"><img src="screenshots/1366x768/student-achievements.png" alt="" loading="lazy">
+<span><b>06. Achievements</b><em>screens/student-achievements.html · <span class="hd" data-href="screenshots/1920x1080/student-achievements.png">1920 PNG</span></em></span></a><a class="tile" href="screens/student-meet-brix.html"><img src="screenshots/1366x768/student-meet-brix.png" alt="" loading="lazy">
+<span><b>07. Meet BRIX</b><em>screens/student-meet-brix.html · <span class="hd" data-href="screenshots/1920x1080/student-meet-brix.png">1920 PNG</span></em></span></a><a class="tile" href="screens/student-ask-brix.html"><img src="screenshots/1366x768/student-ask-brix.png" alt="" loading="lazy">
+<span><b>08. Ask BRIX drawer</b><small>Ready-made questions; answers are written by the team, not AI.</small><em>screens/student-ask-brix.html · <span class="hd" data-href="screenshots/1920x1080/student-ask-brix.png">1920 PNG</span></em></span></a><a class="tile" href="screens/student-lab-frame.html"><img src="screenshots/1366x768/student-lab-frame.png" alt="" loading="lazy">
+<span><b>09. Lab frame (activity removed)</b><small>Full-screen workspace: step bar, stars, docked BRIX. The activity area is blanked on purpose.</small><em>screens/student-lab-frame.html · <span class="hd" data-href="screenshots/1920x1080/student-lab-frame.png">1920 PNG</span></em></span></a><a class="tile" href="screens/student-dashboard-menu-collapsed.html"><img src="screenshots/1366x768/student-dashboard-menu-collapsed.png" alt="" loading="lazy">
+<span><b>10. Dashboard with the menu collapsed (Ctrl + B)</b><em>screens/student-dashboard-menu-collapsed.html · <span class="hd" data-href="screenshots/1920x1080/student-dashboard-menu-collapsed.png">1920 PNG</span></em></span></a></div></section><section id="teacher"><h2>Teacher portal</h2><p>Class teacher: who needs help, lock or open chapters, solutions, live monitor.</p><div class="grid"><a class="tile" href="screens/teacher-dashboard.html"><img src="screenshots/1366x768/teacher-dashboard.png" alt="" loading="lazy">
+<span><b>11. Dashboard</b><em>screens/teacher-dashboard.html · <span class="hd" data-href="screenshots/1920x1080/teacher-dashboard.png">1920 PNG</span></em></span></a><a class="tile" href="screens/teacher-classes.html"><img src="screenshots/1366x768/teacher-classes.png" alt="" loading="lazy">
+<span><b>12. My Classes</b><em>screens/teacher-classes.html · <span class="hd" data-href="screenshots/1920x1080/teacher-classes.png">1920 PNG</span></em></span></a><a class="tile" href="screens/teacher-curriculum.html"><img src="screenshots/1366x768/teacher-curriculum.png" alt="" loading="lazy">
+<span><b>13. Curriculum &amp; Labs</b><em>screens/teacher-curriculum.html · <span class="hd" data-href="screenshots/1920x1080/teacher-curriculum.png">1920 PNG</span></em></span></a><a class="tile" href="screens/teacher-solutions.html"><img src="screenshots/1366x768/teacher-solutions.png" alt="" loading="lazy">
+<span><b>14. Solutions</b><em>screens/teacher-solutions.html · <span class="hd" data-href="screenshots/1920x1080/teacher-solutions.png">1920 PNG</span></em></span></a><a class="tile" href="screens/teacher-syllabus.html"><img src="screenshots/1366x768/teacher-syllabus.png" alt="" loading="lazy">
+<span><b>15. Syllabus</b><em>screens/teacher-syllabus.html · <span class="hd" data-href="screenshots/1920x1080/teacher-syllabus.png">1920 PNG</span></em></span></a><a class="tile" href="screens/teacher-live-monitor.html"><img src="screenshots/1366x768/teacher-live-monitor.png" alt="" loading="lazy">
+<span><b>16. Live Monitor</b><em>screens/teacher-live-monitor.html · <span class="hd" data-href="screenshots/1920x1080/teacher-live-monitor.png">1920 PNG</span></em></span></a><a class="tile" href="screens/teacher-meet-brix.html"><img src="screenshots/1366x768/teacher-meet-brix.png" alt="" loading="lazy">
+<span><b>17. Meet BRIX</b><em>screens/teacher-meet-brix.html · <span class="hd" data-href="screenshots/1920x1080/teacher-meet-brix.png">1920 PNG</span></em></span></a></div></section><section id="principal"><h2>Principal portal</h2><p>School overview, topic coverage and printable lab reports.</p><div class="grid"><a class="tile" href="screens/principal-overview.html"><img src="screenshots/1366x768/principal-overview.png" alt="" loading="lazy">
+<span><b>18. Overview</b><em>screens/principal-overview.html · <span class="hd" data-href="screenshots/1920x1080/principal-overview.png">1920 PNG</span></em></span></a><a class="tile" href="screens/principal-staff-classes.html"><img src="screenshots/1366x768/principal-staff-classes.png" alt="" loading="lazy">
+<span><b>19. Staff &amp; Classes</b><em>screens/principal-staff-classes.html · <span class="hd" data-href="screenshots/1920x1080/principal-staff-classes.png">1920 PNG</span></em></span></a><a class="tile" href="screens/principal-topic-coverage.html"><img src="screenshots/1366x768/principal-topic-coverage.png" alt="" loading="lazy">
+<span><b>20. Topic Coverage</b><em>screens/principal-topic-coverage.html · <span class="hd" data-href="screenshots/1920x1080/principal-topic-coverage.png">1920 PNG</span></em></span></a><a class="tile" href="screens/principal-lab-reports.html"><img src="screenshots/1366x768/principal-lab-reports.png" alt="" loading="lazy">
+<span><b>21. Lab Reports</b><em>screens/principal-lab-reports.html · <span class="hd" data-href="screenshots/1920x1080/principal-lab-reports.png">1920 PNG</span></em></span></a><a class="tile" href="screens/principal-syllabus.html"><img src="screenshots/1366x768/principal-syllabus.png" alt="" loading="lazy">
+<span><b>22. Syllabus</b><em>screens/principal-syllabus.html · <span class="hd" data-href="screenshots/1920x1080/principal-syllabus.png">1920 PNG</span></em></span></a><a class="tile" href="screens/principal-meet-brix.html"><img src="screenshots/1366x768/principal-meet-brix.png" alt="" loading="lazy">
+<span><b>23. Meet BRIX</b><em>screens/principal-meet-brix.html · <span class="hd" data-href="screenshots/1920x1080/principal-meet-brix.png">1920 PNG</span></em></span></a></div></section><section id="admin"><h2>Super Admin portal</h2><p>School settings, demo data, backup and the archived v1 labs.</p><div class="grid"><a class="tile" href="screens/admin-dashboard.html"><img src="screenshots/1366x768/admin-dashboard.png" alt="" loading="lazy">
+<span><b>24. Dashboard</b><em>screens/admin-dashboard.html · <span class="hd" data-href="screenshots/1920x1080/admin-dashboard.png">1920 PNG</span></em></span></a><a class="tile" href="screens/admin-school-settings.html"><img src="screenshots/1366x768/admin-school-settings.png" alt="" loading="lazy">
+<span><b>25. School settings</b><em>screens/admin-school-settings.html · <span class="hd" data-href="screenshots/1920x1080/admin-school-settings.png">1920 PNG</span></em></span></a><a class="tile" href="screens/admin-demo-data.html"><img src="screenshots/1366x768/admin-demo-data.png" alt="" loading="lazy">
+<span><b>26. Demo data</b><em>screens/admin-demo-data.html · <span class="hd" data-href="screenshots/1920x1080/admin-demo-data.png">1920 PNG</span></em></span></a><a class="tile" href="screens/admin-backup-restore.html"><img src="screenshots/1366x768/admin-backup-restore.png" alt="" loading="lazy">
+<span><b>27. Backup &amp; restore</b><em>screens/admin-backup-restore.html · <span class="hd" data-href="screenshots/1920x1080/admin-backup-restore.png">1920 PNG</span></em></span></a><a class="tile" href="screens/admin-activity-testing.html"><img src="screenshots/1366x768/admin-activity-testing.png" alt="" loading="lazy">
+<span><b>28. Activity testing</b><em>screens/admin-activity-testing.html · <span class="hd" data-href="screenshots/1920x1080/admin-activity-testing.png">1920 PNG</span></em></span></a><a class="tile" href="screens/admin-meet-brix.html"><img src="screenshots/1366x768/admin-meet-brix.png" alt="" loading="lazy">
+<span><b>29. Meet BRIX</b><em>screens/admin-meet-brix.html · <span class="hd" data-href="screenshots/1920x1080/admin-meet-brix.png">1920 PNG</span></em></span></a></div></section></main>
+<script>document.querySelectorAll('.hd').forEach(h => h.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); window.open(h.dataset.href); }));</script>
+</body></html>

@@ -1,0 +1,49 @@
+/* The portal frame in lab mode (copied from the main app's src/portals/frame.module.css). */
+.frame { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); height: 100vh; }
+.sideSlot { position: relative; }
+.side { position: absolute; inset: 0 auto 0 0; z-index: 40; width: var(--rail); display: flex; flex-direction: column; gap: 8px; padding: 16px 12px; background: #fff;
+  border-right: 1px solid var(--line); overflow: hidden; transition: width .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; }
+.open .side { width: var(--open); box-shadow: 0 20px 48px rgb(15 23 32 / .22); }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.brand img { width: 40px; height: auto; }
+.word { display: none; line-height: 1; white-space: nowrap; }
+.word b { display: block; font-size: 19px; font-weight: 900; letter-spacing: -.01em; }
+.word small { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.open .brand { flex-direction: row; gap: 12px; padding: 0 6px; height: 44px; }
+.open .word { display: grid; flex: 1; }
+.railBtn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--muted); background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.railBtn:hover { background: var(--panel); color: var(--ink); }
+.portalName { height: 0; overflow: hidden; margin: 0 6px; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.open .portalName { height: auto; margin: 8px 6px 4px; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav button { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; padding: 0; color: var(--soft-ink); background: none; border: 0;
+  border-radius: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
+.nav button:hover { background: var(--panel); color: var(--ink); }
+.label { display: none; }
+.open .nav button { justify-content: flex-start; padding: 0 13px; }
+.open .label { display: inline; }
+.nav button[aria-current] { background: var(--brand-50); color: var(--brand-700); }
+.nav button[aria-current]::before { content: ""; position: absolute; left: -12px; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: var(--brand-500); }
+.frame:not(.open) .nav button:hover::after { content: attr(data-tip); position: fixed; left: calc(var(--rail) + 6px); z-index: 70; padding: 6px 10px; border-radius: 8px; background: var(--ink);
+  color: #fff; font-size: 13px; pointer-events: none; box-shadow: 0 8px 24px rgb(30 43 58 / .18); }
+.foot { margin-top: auto; }
+.me { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; padding: 6px; border-radius: 14px; white-space: nowrap; }
+.me > i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand-500); color: #fff; font-style: normal; font-size: 14px; font-weight: 800; flex: none; }
+.me div { display: none; line-height: 1.25; }
+.me small { display: block; font-size: 12px; color: var(--muted); }
+.open .me { justify-content: flex-start; padding: 10px; background: var(--panel); }
+.open .me div { display: block; }
+.scrim { position: fixed; inset: 0; z-index: 35; background: rgb(15 23 32 / .38); }
+
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.top { display: flex; align-items: center; gap: 16px; flex: none; height: 52px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #edf2f6; }
+.title { min-width: 0; margin-right: auto; line-height: 1.25; }
+.title span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.title h1 { font-size: 17px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.labBar { display: flex; align-items: center; gap: 10px; flex: none; font-size: 13.5px; font-weight: 800; color: var(--soft-ink); white-space: nowrap; }
+.labBar > i { width: 90px; height: 8px; border-radius: 99px; background: #d5dfe7; overflow: hidden; }
+.labBar > i i { display: block; height: 100%; border-radius: 99px; background: var(--brand-500); transition: width .4s; }
+.chip { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 34px; padding: 0 12px; border-radius: 999px; background: var(--brand-500); color: #fff; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.chip svg { fill: currentColor; }
+.chip b { display: inline-block; }
+.content { flex: 1; min-height: 0; padding: 10px 12px 12px; }
