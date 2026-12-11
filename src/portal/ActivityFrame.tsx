@@ -6,11 +6,13 @@ export function ActivityFrame({
   limit,
   receive,
   student = false,
+  preview = false,
 }: {
   workspace: string
   limit: number
   receive: (event: LabEvent) => void
   student?: boolean
+  preview?: boolean
 }) {
   const ref = useRef<HTMLIFrameElement>(null)
   function sendGate() {
@@ -31,6 +33,7 @@ export function ActivityFrame({
     return () => window.removeEventListener('message', onMessage)
   }, [receive])
   const params = new URLSearchParams({ workspace })
-  if (student) params.set('mode', 'classroom')
+  if (preview) params.set('mode','preview')
+  else if (student) params.set('mode', 'classroom')
   return <iframe ref={ref} onLoad={sendGate} title="Class 8 AI Lifecycle Lab" src={'/lab.html?' + params} />
 }

@@ -4,13 +4,14 @@ import './portal/portal.css'
 import { createRoot } from 'react-dom/client'
 import { Gateway } from './portal/Gateway'
 import { Workspace } from './portal/Workspace'
-import { identityFor, pairedDesk, readIdentity, saveIdentity, type Identity } from './portal/session'
-import { seedLabStore } from './state/labStore'
+import { identityFor, pairedSchool, pairedDesk, readIdentity, saveIdentity, type Identity } from './portal/session'
+import { seedLabStore, setWorkspaceSchool } from './state/labStore'
 
 seedLabStore()
 const studentRoute = location.pathname === '/student'
 const session = readIdentity()
-const identity = studentRoute && session?.role !== 'student' ? identityFor(pairedDesk() ?? '') : session
+const identity = studentRoute && session?.role !== 'student' ? identityFor(pairedDesk() ?? '',pairedSchool()) : session
+setWorkspaceSchool(identity?.schoolId ?? 'greenwood')
 const path = identity ? '/' + identity.role : studentRoute ? '/student' : '/'
 if (location.pathname !== path) history.replaceState(null, '', path)
 

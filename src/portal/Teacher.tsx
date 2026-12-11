@@ -25,7 +25,7 @@ import {
   Users,
   WifiOff,
 } from 'lucide-react'
-import { deskIds, gradeHistory, useDocument } from '../state/labStore'
+import { currentSchool, schoolTracks, deskIds, gradeHistory, useDocument } from '../state/labStore'
 import {
   endPeriod,
   pollChoices,
@@ -48,6 +48,7 @@ const statusIcons = {
 }
 const tones = { Smooth: 'green', 'Needs help': 'amber', 'Hand raised': 'red', Done: 'blue', Locked: 'navy' }
 export function Teacher({ email }: { email: string }) {
+  const school=useDocument('schools',currentSchool())!
   const grade = useDocument('teachers', email)!.grade
   const period = useDocument('rooms', 'Lab-1')?.active ?? null
   const [section, setSection] = useState('A')
@@ -60,7 +61,7 @@ export function Teacher({ email }: { email: string }) {
       <div className="room-title">
         <div>
           <p className="school-line">
-            <School size={16} /> Greenwood Public School
+            <School size={16} /> {school.name}
           </p>
           <h1>Lab control room</h1>
         </div>
@@ -114,7 +115,8 @@ export function Teacher({ email }: { email: string }) {
                   {period.section} is still open. Handover saves their period history.
                 </p>
               )}
-              <button className="primary" type="submit">
+              {!schoolTracks(school).length && <p>Ask your administrator to enable an AI or CT track.</p>}
+              <button className="primary" type="submit" disabled={!schoolTracks(school).length}>
                 <Play size={16} />
                 {period ? 'Save & take over Lab-1' : 'Start period'}
               </button>
@@ -186,7 +188,10 @@ function LiveRemote({ p }: { p: Period }) {
   const now = useClock()
   const [panel, setPanel] = useState<Panel>(null)
   const [desk, setDesk] = useState<string | null>(null)
-  const [chapter, setChapter] = useState('AI1')
+  const school=useDocument('schools',currentSchool())!
+  const chapters=chaptersFor(p.grade,schoolTracks(school))
+  const [selectedChapter,setChapter]=useState('AI1')
+  const chapter=chapters.find(c=>c.id===selectedChapter)?.id ?? chapters[0]?.id ?? ''
   const [hint, setHint] = useState('')
   const [question, setQuestion] = useState('How confident are you with this step?')
   const [announcement, setAnnouncement] = useState('')
@@ -199,13 +204,12 @@ function LiveRemote({ p }: { p: Period }) {
     change((v) => {
       v.open = v.open.includes(chapter) ? v.open.filter((c) => c !== chapter) : [...v.open, chapter]
     })
-  const chapters = chaptersFor(p.grade)
   const isOpen = p.open.includes(chapter)
   const radar = stuckGroup(p, now)
   const seats = Object.values(p.seats)
   const seat = desk ? p.seats[desk] : null
   const remaining = Math.max(0, Math.ceil(((p.poll?.ends ?? 0) - now) / 1000))
-  const chapterTitle = chapters.find((c) => c.id === chapter)!.title
+  const chapterTitle = chapters.find((c) => c.id === chapter)?.title
   return (
     <>
       <div className="period-strip">

@@ -1,0 +1,153 @@
+.academy-print {
+  display: none;
+}
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+@media print {
+  body:has(.academy-print) {
+    background: white !important;
+    margin: 0 !important;
+    color: #1e2b3a;
+  }
+  body:has(.academy-print) > :not(.academy-print),
+  .no-print {
+    display: none !important;
+  }
+  .academy-print {
+    display: block;
+    font:
+      11pt/1.45 'Nunito Variable',
+      sans-serif;
+    color: #1e2b3a;
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .academy-print h1,
+  .academy-print h2,
+  .print-kpis b,
+  .print-code b,
+  .sticker-grid b {
+    font-family: 'Space Grotesk Variable', sans-serif;
+  }
+  .academy-print h1 {
+    font-size: 24pt;
+    font-weight: 650;
+    margin: 8mm 0 1mm;
+    line-height: 1.08;
+  }
+  .academy-print h2 {
+    font-size: 15pt;
+    font-weight: 650;
+    margin: 7mm 0 2mm;
+  }
+  .letterhead {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    border-bottom: 1.5pt solid #168a75;
+    padding-bottom: 3mm;
+  }
+  .letterhead img {
+    width: 11mm;
+  }
+  .letterhead small {
+    margin-left: auto;
+  }
+  .letterhead p,
+  .academy-print footer,
+  .academy-print small {
+    font-size: 9pt;
+  }
+  .print-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 6mm 0;
+    gap: 2mm;
+  }
+  .print-kpis div,
+  .print-code {
+    padding: 3mm;
+    background: #e9f8f5;
+    border: 1px solid #bddbd2;
+    border-radius: 2mm;
+  }
+  .print-kpis b,
+  .print-code b {
+    display: block;
+    font-weight: 700;
+    font-size: 20pt;
+    color: #0b4a41;
+  }
+  .print-kpis span {
+    font-size: 9pt;
+  }
+  .academy-print table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+    text-align: left;
+  }
+  .academy-print th {
+    background: #146e5f;
+    color: white;
+  }
+  .academy-print td,
+  .academy-print th {
+    padding: 2mm;
+    border-bottom: 1px solid #dbe3ea;
+  }
+  .academy-print footer {
+    margin-top: 8mm;
+    padding-top: 3mm;
+    border-top: 1px solid #dbe3ea;
+    color: #435664;
+  }
+  .print-code {
+    margin-top: 5mm;
+  }
+  .academy-print ol {
+    list-style: decimal;
+    padding-left: 6mm;
+  }
+  .sticker-page {
+    break-before: page;
+    page-break-before: always;
+  }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 6mm;
+  }
+  .sticker-grid > div {
+    height: 32mm;
+    border: 1px dashed #60777a;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 2mm;
+    overflow-wrap: anywhere;
+  }
+  .sticker-grid span {
+    font-size: 8pt;
+    line-height: 1.2;
+  }
+  .sticker-grid b {
+    font-size: 16pt;
+    font-weight: 700;
+  }
+  .sticker-grid small {
+    font-size: 8pt;
+  }
+  .academy-print tr,
+  .print-kpis,
+  .print-code,
+  .sticker-grid > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

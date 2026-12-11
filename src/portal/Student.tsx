@@ -18,7 +18,7 @@ import {
   WifiOff,
 } from 'lucide-react'
 import { Orb } from '../brix/Orb'
-import { useDocument } from '../state/labStore'
+import { currentSchool, schoolTracks, readDocument, putDocument, useDocument } from '../state/labStore'
 import { pollChoices, recordStudentEvent, updatePeriod, type Period, type Seat } from '../state/classroom'
 import { chaptersFor } from '../state/curriculum'
 import { DAYS, guessNext, WEEKS } from '../labs/class8-ai-ch1/learn/average'
@@ -46,6 +46,23 @@ function SaveBadge() {
 }
 
 export function Student({ desk }: { desk: string }) {
+  const schoolId = currentSchool()
+  const school = useDocument('schools', schoolId)!
+  useEffect(() => {
+    function beat() {
+      const configured = readDocument('schools', schoolId)
+      const device = readDocument('desks', desk, schoolId)
+      if (navigator.onLine && configured && configured.status !== 'deleted' && configured.status !== 'paused' && device)
+        putDocument('desks', desk, { ...device, lastSeen: Date.now() }, schoolId)
+    }
+    beat()
+    const timer = window.setInterval(beat, 20_000)
+    window.addEventListener('online', beat)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener('online', beat)
+    }
+  }, [desk, schoolId])
   const period = useDocument('rooms', 'Lab-1')?.active
   if (!period)
     return (
@@ -53,7 +70,7 @@ export function Student({ desk }: { desk: string }) {
         <div className="room-title">
           <div>
             <p className="school-line">
-              <School size={16} /> Greenwood Public School
+              <School size={16} /> {school.name}
             </p>
             <h1>Shared computer</h1>
           </div>
@@ -77,7 +94,8 @@ export function Student({ desk }: { desk: string }) {
 
 function ActiveStudent({ p, desk }: { p: Period; desk: string }) {
   const seat = p.seats[desk]!
-  const chapters = chaptersFor(p.grade)
+  const school=useDocument('schools',currentSchool())!
+  const chapters = chaptersFor(p.grade,schoolTracks(school))
   const key = 'oathwell.open-chapter/' + p.id + '/' + desk
   const [selected, setSelected] = useState<string | null>(() => sessionStorage.getItem(key))
   const [bonus, setBonus] = useState(false)
@@ -218,7 +236,7 @@ function ActiveStudent({ p, desk }: { p: Period; desk: string }) {
           <div className="room-title">
             <div>
               <p className="school-line">
-                <School size={16} /> Greenwood Public School
+                <School size={16} /> {school.name}
               </p>
               <h1>
                 Class {p.grade}

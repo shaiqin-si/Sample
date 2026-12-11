@@ -1,4 +1,5 @@
-import { deskIds, putDocument, readDocument } from './labStore'
+import { currentSchool, schoolTracks, deskIds, putDocument, readDocument } from './labStore'
+import { chaptersFor } from './curriculum'
 import type { LabEvent } from '../labBridge'
 
 export type Seat = {
@@ -22,6 +23,7 @@ export type Period = {
   id: string
   grade: number
   section: string
+  visitedChapters?: string[]
   teacherEmail: string
   substitute: string
   started: number
@@ -58,7 +60,7 @@ export function seatState(p: Period, s: Seat) {
 
 // Serialize read/modify/write across tabs, including end/save and conflict handovers.
 let dbPromise: Promise<IDBDatabase> | undefined
-function withRoomLock(action: () => void): Promise<void> {
+export function withRoomLock(action: () => void): Promise<void> {
   if (navigator.locks) return navigator.locks.request('oathwell.lab-1.period', action)
   dbPromise ??= new Promise((resolve, reject) => {
     const open = indexedDB.open('oathwell-writes-v1', 1)
@@ -94,11 +96,15 @@ export function updatePeriod(id: string, change: (period: Period) => void) {
     const current = readDocument('rooms', 'Lab-1')?.active
     if (current?.id !== id) return
     const next = structuredClone(current)
+    const school = readDocument('schools', currentSchool())
+    if(!school || school.status==='paused' || school.status==='deleted' || !school.grades.includes(next.grade)) return
     change(next)
+    const enabled = chaptersFor(next.grade,schoolTracks(school))
+    next.open = next.open.filter(id => enabled.some(c=>c.id===id))
     putDocument('rooms', 'Lab-1', { active: next })
   })
 }
-function archive(p: Period, handover: boolean) {
+export function archive(p: Period, handover: boolean, school=currentSchool()) {
   const end = Date.now()
   putDocument('periods', p.id, {
     date: new Date(p.started).toISOString().slice(0, 10),
@@ -112,7 +118,7 @@ function archive(p: Period, handover: boolean) {
     ended: end,
     handover,
     snapshot: p,
-  })
+  },school)
 }
 export function startPeriod(
   expected: string | null,
@@ -124,6 +130,10 @@ export function startPeriod(
   return write(() => {
     const current = readDocument('rooms', 'Lab-1')?.active
     if ((current?.id ?? null) !== expected) return
+    const school=readDocument('schools',currentSchool())
+    if(!school || school.status==='paused' || school.status==='deleted' || !school.grades.includes(grade)) return
+    const first=chaptersFor(grade,schoolTracks(school))[0]
+    if(!first) return
     if (current) archive(current, true)
     const active: Period = {
       id: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`,
@@ -134,7 +144,7 @@ export function startPeriod(
       substitute: substitute.trim(),
       frozen: false,
       gate: 11,
-      open: ['AI1'],
+      open: [first.id],
       seats: Object.fromEntries(deskIds.map((id) => [id, blankSeat()])),
     }
     putDocument('rooms', 'Lab-1', { active })
@@ -159,6 +169,7 @@ export function recordStudentEvent(id: string, desk: string, chapter: string, ev
       Number(event.missionId.slice(1)) > p.gate
     )
       return
+    if (!p.visitedChapters?.includes(chapter)) p.visitedChapters=[...(p.visitedChapters ?? []),chapter]
     const changed =
       seat.mission !== event.missionId ||
       seat.chapter !== chapter ||

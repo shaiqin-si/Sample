@@ -1,3 +1,4 @@
+import type { Track } from './labStore'
 const ai: Record<number, string[]> = {
   3: ['Smart tools around us', 'Sorting by features', 'Learning from examples'],
   4: ['Recognising patterns', 'Collecting useful data', 'Making predictions'],
@@ -30,11 +31,11 @@ const ct: Record<number, string[]> = {
   7: ['Reasoning with conditions', 'Building a decision tree'],
   8: ['Designing algorithms', 'Testing and debugging'],
 }
-export function chaptersFor(grade: number) {
+export function chaptersFor(grade: number, tracks: readonly Track[] = ['AI', 'CT']) {
   return [
     { track: 'AI', titles: ai[grade] ?? [] },
     { track: 'CT', titles: ct[grade] ?? [] },
-  ].flatMap(({ track, titles }) =>
+  ].filter(group => tracks.some(track => track === group.track)).flatMap(({ track, titles }) =>
     titles.map((title, index) => ({
       id: track + (index + 1),
       label: track + ' · Chapter ' + (index + 1),

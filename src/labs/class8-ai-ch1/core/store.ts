@@ -12,6 +12,7 @@ export type Progress = {
 };
 
 const workspace = new URLSearchParams(location.search).get("workspace");
+const preview = new URLSearchParams(location.search).get("mode") === "preview";
 const KEY = "oathwell.c8-ai-ch1-lifecycle.v1" + (workspace ? "/" + encodeURIComponent(workspace) : "");
 const FRESH: Progress = { stars: {}, done: {}, unlockAll: false, greeted: false };
 
@@ -24,14 +25,14 @@ function load(): Progress {
   }
 }
 
-let state = load();
+let state = preview ? { ...FRESH } : load();
 const subs = new Set<() => void>();
 
 export const getProgress = () => state;
 
 export function updateProgress(change: (p: Progress) => Progress) {
   state = change(state);
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked: progress lives for this visit only */ }
+  try { if (!preview) localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked: progress lives for this visit only */ }
   subs.forEach((f) => f());
 }
 
@@ -63,5 +64,5 @@ export function completeMission(missionId: string, mistakes: number) {
 }
 
 window.addEventListener('storage', event => {
-  if (event.key === KEY || event.key === null) { state = load(); subs.forEach(f => f()); }
+  if (!preview && (event.key === KEY || event.key === null)) { state = load(); subs.forEach(f => f()); }
 });

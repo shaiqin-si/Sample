@@ -36,3 +36,12 @@
 @keyframes blink { 50% { opacity: .35; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } }
 @keyframes popIn { from { opacity: 0; transform: scale(.9) translateY(8px); } }
+@media (max-width: 700px) {
+  .wrap { overflow: hidden auto; }
+  .in { height: auto; min-height: 100%; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 30px 6vw; }
+  .h1 { font-size: clamp(40px, 10vw, 56px); }
+  .lead, .bubble p { font-size: 16px; }
+  .stats { gap: 6px; margin-top: 18px; }
+  .stats span { padding: 0 10px; height: 32px; font-size: 13px; }
+  .cta { margin-top: 20px; height: 48px; }
+}
