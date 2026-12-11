@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import { isGate } from '../../../labBridge'
 
-let limit = 11
+export const classroomMode = new URLSearchParams(location.search).get('mode') === 'classroom'
+let limit = classroomMode ? 1 : 11
 const listeners = new Set<() => void>()
 window.addEventListener('message', event => {
   if (window.parent === window || event.source !== window.parent || event.origin !== location.origin || !isGate(event.data)) return

@@ -9,6 +9,12 @@ export function identityFor(id: string): Identity | undefined {
 }
 export const readIdentity = () => identityFor(sessionStorage.getItem(key) ?? '')
 export function saveIdentity(identity: Identity | undefined) {
+  if (identity?.role === 'student') localStorage.setItem('oathwell.paired-desk.v1', identity.id)
   if (identity) sessionStorage.setItem(key, identity.id)
   else sessionStorage.removeItem(key)
+}
+
+export function pairedDesk() {
+  const desk = localStorage.getItem('oathwell.paired-desk.v1')
+  return desk && deskIds.includes(desk) ? desk : undefined
 }

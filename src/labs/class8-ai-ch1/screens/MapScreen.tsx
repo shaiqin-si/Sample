@@ -9,7 +9,7 @@ import type { Go } from "../App";
 import { shake } from "../core/fx";
 import { say, setHint } from "../core/guide";
 import { SFX } from "../core/sound";
-import { useMissionLimit } from "../core/gate";
+import { classroomMode, useMissionLimit } from "../core/gate";
 import { resetProgress, updateProgress, useProgress } from "../core/store";
 import { MISSIONS, STAGES, TOTAL_STARS } from "../missions";
 import { isBuilt } from "../missions/types";
@@ -75,10 +75,10 @@ export function MapScreen({ go, open, msg, stamped }: { go: Go; open?: string; m
       <div className={css.links}>
         <span className={css.count}>{doneCount} / {MISSIONS.length} done</span>
         <button type="button" onClick={() => { SFX.click(); go({ kind: "notes" }); }}><BookOpenText size={15} /> Brain Notes</button>
-        <button type="button" onClick={() => { SFX.click(); updateProgress((x) => ({ ...x, unlockAll: !x.unlockAll })); say(p.unlockAll ? "Missions open one by one again." : "Teacher mode: <b>all missions are open</b>.", "happy"); }}>
+        {!classroomMode && <><button type="button" onClick={() => { SFX.click(); updateProgress((x) => ({ ...x, unlockAll: !x.unlockAll })); say(p.unlockAll ? "Missions open one by one again." : "Teacher mode: <b>all missions are open</b>.", "happy"); }}>
           {p.unlockAll ? <LockOpen size={15} /> : <Lock size={15} />} {p.unlockAll ? "All open" : "Teacher: open all"}
         </button>
-        <button type="button" onClick={() => { SFX.click(); setConfirm(true); }}><RotateCcw size={15} /> Start over</button>
+        <button type="button" onClick={() => { SFX.click(); setConfirm(true); }}><RotateCcw size={15} /> Start over</button></>}
       </div>
     </>
   );
@@ -162,6 +162,7 @@ function Card({ i, go, unlocked, best, played, named }: { i: number; go: Go; unl
   const m = MISSIONS[i]!;
   const limit = useMissionLimit();
   const st = STAGES[m.stage]!;
+  const checkpoint = useProgress().checkpoints?.[m.id];
   const ready = isBuilt(m);
   const start = () => { if (!ready || !unlocked) return; SFX.click(); go({ kind: "mission", id: m.id, run: Date.now() }); };
   const part = m.stage >= 1 && m.stage <= 6 ? (named ? `Stage ${m.stage}: ${st.name}` : `Stage ${m.stage}`) : st.name;
@@ -181,7 +182,7 @@ function Card({ i, go, unlocked, best, played, named }: { i: number; go: Go; unl
         <span className={css.best}>Best <Stars n={best} size={15} /></span>
         {unlocked ? (
           <button className="btn btn-go" type="button" onClick={start} disabled={!ready} autoFocus>
-            {ready ? (played ? "Play again" : "Start mission") : "Being built"} {ready && <ArrowRight size={16} />}
+            {ready ? (classroomMode && checkpoint ? `Resume step ${checkpoint.step + 1}` : played ? "Play again" : "Start mission") : "Being built"} {ready && <ArrowRight size={16} />}
           </button>
         ) : (
           <span className={css.lockedTxt}><Lock size={14} /> {i >= limit ? "Locked by teacher" : `Finish Mission ${i} first`}</span>

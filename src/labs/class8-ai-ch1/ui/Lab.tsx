@@ -2,6 +2,8 @@
  *  BRIX's words are text only (no voice). The green "step done" bar slides up at the bottom of the activity. */
 import { ArrowRight, Check, Lightbulb } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { CoachTools } from "../../../portal/Coach";
+import { classroomMode } from "../core/gate";
 import { Orb } from "../../../brix/Orb";
 import type { OrbState } from "../../../brix/expressions";
 import { hideNext, sayHint, useGuide, type Mood } from "../core/guide";
@@ -12,7 +14,7 @@ import css from "./lab.module.css";
 const FACE: Record<Mood, OrbState> = { happy: "happy", think: "thinking", wow: "celebrating", sad: "oops", hello: "hello" };
 const TONE: Partial<Record<Mood, string>> = { sad: css.bad, wow: css.good };
 
-export function BrixPanel({ busy }: { busy: boolean }) {
+export function BrixPanel({ busy, mission }: { busy: boolean; mission: string }) {
   const g = useGuide();
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(160);
@@ -27,7 +29,7 @@ export function BrixPanel({ busy }: { busy: boolean }) {
 
   return (
     <aside className={`${css.panel} ${css.guide}`} aria-label="BRIX, your guide" data-keep-pick="">
-      <div className={css.orbBox} ref={box}><Orb size={size} state={FACE[g.mood]} pulse={g.n} busy={busy} label="BRIX, your guide" /></div>
+      <div className={css.orbBox} ref={box}><Orb listen={classroomMode} size={size} state={FACE[g.mood]} pulse={g.n} busy={busy} label="BRIX, your guide" /></div>
       <div className={css.who}>BRIX</div>
       <div key={g.n} className={`${css.speech} ${TONE[g.mood] ?? ""}`} role="status" aria-live="polite"><Rich html={g.html} /></div>
       {g.term && (
@@ -38,7 +40,9 @@ export function BrixPanel({ busy }: { busy: boolean }) {
         </div>
       )}
       <div className={css.grow} />
-      <button className="btn btn-soft btn-block" type="button" onClick={() => { SFX.click(); sayHint(); }}><Lightbulb size={18} /> Hint</button>
+      {classroomMode ? <CoachTools key={mission + g.hint} mission={mission} guided={g.hint || "Choose an available mission to see its first task."}
+        onTier={n => { if(n===1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector(`.${css.work} .${css.head}`)?.animate([{outline:'3px solid #168a75'},{outline:'3px solid transparent'}], {duration:1400}) }}/> :
+      <button className="btn btn-soft btn-block" type="button" onClick={() => { SFX.click(); sayHint(); }}><Lightbulb size={18} /> Hint</button>}
     </aside>
   );
 }

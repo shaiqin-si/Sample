@@ -1,8 +1,10 @@
 /** Saved progress for this lab, in this browser only. One small object in localStorage. */
+import { classroomMode } from "./gate";
 import { report } from "../../../labBridge";
 import { useSyncExternalStore } from "react";
 
 export type Progress = {
+  checkpoints?: Record<string, { step: number; mistakes: number }>;
   stars: Record<string, number>;   // best stars per mission id (1-3)
   done: Record<string, boolean>;   // missions finished at least once
   unlockAll: boolean;              // teacher switch: every mission open
@@ -33,6 +35,11 @@ export function updateProgress(change: (p: Progress) => Progress) {
   subs.forEach((f) => f());
 }
 
+export function saveCheckpoint(id: string, step: number, mistakes: number) {
+  if (!classroomMode) return;
+  updateProgress(p => ({ ...p, checkpoints: { ...p.checkpoints, [id]: { step, mistakes } } }));
+}
+
 /** Clear stars and missions. */
 export const resetProgress = () => updateProgress(() => ({ ...FRESH }));
 
@@ -45,11 +52,12 @@ export const starsFor = (mistakes: number) => (mistakes <= 1 ? 3 : mistakes <= 4
 
 export function completeMission(missionId: string, mistakes: number) {
   const stars = starsFor(mistakes);
-  updateProgress(p => ({
-    ...p,
-    stars: { ...p.stars, [missionId]: Math.max(p.stars[missionId] ?? 0, stars) },
-    done: { ...p.done, [missionId]: true }
-  }));
+  updateProgress(p => {
+    const checkpoints = { ...p.checkpoints };
+    delete checkpoints[missionId];
+    return { ...p, checkpoints, stars: { ...p.stars, [missionId]: Math.max(p.stars[missionId] ?? 0, stars) },
+      done: { ...p.done, [missionId]: true } };
+  });
   report({ type: "OATHWELL_COMPLETE", missionId, stars });
   return stars;
 }

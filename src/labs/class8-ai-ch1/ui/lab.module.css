@@ -44,3 +44,5 @@
   .term { padding: 8px 10px; }
   .term p { font-size: 13px; }
 }
+
+.guide:has(:global(.coach-tools)){overflow-y:auto;}

@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { report } from "../../../labBridge";
 import type { Go } from "../App";
 import { hideNext, say, setHint, setTerm, showNext } from "../core/guide";
-import { completeMission } from "../core/store";
+import { classroomMode } from "../core/gate";
+import { completeMission, getProgress, saveCheckpoint } from "../core/store";
 import { missionById } from "../missions";
 import type { StepCtx } from "../missions/types";
 import { unpick } from "../ui/Drag";
@@ -13,9 +14,10 @@ import { Work } from "../ui/Lab";
 
 export function MissionRunner({ id, go }: { id: string; go: Go }) {
   const m = missionById(id)!;
-  const [at, setAt] = useState({ step: 0, run: 0 });
+  const [checkpoint] = useState(() => classroomMode ? getProgress().checkpoints?.[id] : undefined);
+  const [at, setAt] = useState({ step: checkpoint && m.steps[checkpoint.step] ? checkpoint.step : 0, run: 0 });
   const [task, setTask] = useState<string | null>(null);
-  const mistakes = useRef(0);
+  const mistakes = useRef(checkpoint?.mistakes ?? 0);
   const shared = useRef<Record<string, unknown>>({});
   const step = m.steps[at.step]!;
   const last = at.step === m.steps.length - 1;
@@ -23,7 +25,8 @@ export function MissionRunner({ id, go }: { id: string; go: Go }) {
   useEffect(() => { setTerm(step.term ?? null); setHint(step.hint ?? step.task); }, [step]);
 
   useEffect(() => {
-    report({ type: "OATHWELL_PROGRESS", missionId: id, step: at.step + 1, pct: Math.round(100 * at.step / m.steps.length) });
+    saveCheckpoint(id, at.step, mistakes.current);
+    report({ type: "OATHWELL_PROGRESS", missionId: id, ...(classroomMode ? { attemptMistakes: mistakes.current } : {}), step: at.step + 1, pct: Math.round(100 * at.step / m.steps.length) });
   }, [at.step, id, m.steps.length]);
 
   const goStep = useCallback((i: number) => { hideNext(); unpick(); setTask(null); setAt((a) => ({ step: i, run: a.run + 1 })); }, []);
@@ -37,6 +40,7 @@ export function MissionRunner({ id, go }: { id: string; go: Go }) {
     say,
     mistake: () => {
       mistakes.current += 1;
+      saveCheckpoint(id, at.step, mistakes.current);
       report({ type: "OATHWELL_MISTAKE", missionId: id, step: at.step + 1, mistakes: mistakes.current });
     },
     done: (html) => {

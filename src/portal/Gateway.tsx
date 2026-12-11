@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, Eye, EyeOff, FlaskConical, GraduationCap, KeyRound, Layers3, LockKeyhole, Mail, Monitor, Presentation, School, ShieldCheck, X } from 'lucide-react'
 import { Orb } from '../brix/Orb'
 import { accounts, deskIds, useDocument } from '../state/labStore'
-import { identityFor, type Identity } from './session'
+import { identityFor, pairedDesk, type Identity } from './session'
 
 const roles = [
   { id: 'teacher', label: 'Teacher', Icon: Presentation },
@@ -28,10 +28,10 @@ function FeaturedLab() {
 }
 
 type Props = { enter: (identity: Identity) => void }
-export function Gateway({ enter }: Props) {
+export function Gateway({ enter, studentRoute }: Props & { studentRoute: boolean }) {
   const school = useDocument('schools', 'greenwood')!
   const lab = useDocument('labs', 'Lab-1')!
-  const [role, setRole] = useState<Identity['role']>('teacher')
+  const [role, setRole] = useState<Identity['role']>(studentRoute ? 'student' : 'teacher')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [code, setCode] = useState('')
@@ -39,6 +39,7 @@ export function Gateway({ enter }: Props) {
   const [visible, setVisible] = useState(false)
   const [error, setError] = useState('')
   const [demo, setDemo] = useState(false)
+  const [savedDesk, setSavedDesk] = useState(pairedDesk)
   const student = role === 'student'
   function selectRole(next: Identity['role']) {
     setRole(next); setEmail(''); setPassword(''); setCode(''); setError(''); setVisible(false)
@@ -46,7 +47,7 @@ export function Gateway({ enter }: Props) {
   function submit(event: FormEvent) {
     event.preventDefault()
     const account = accounts.find(a => a.role === role && a.email === email.trim().toLowerCase() && a.password === password)
-    const id = student ? (code.trim().toUpperCase() === lab.pairingCode ? desk : undefined) : account?.email
+    const id = student ? (savedDesk ?? (code.trim().toUpperCase() === lab.pairingCode ? desk : undefined)) : account?.email
     if (id) enter(identityFor(id)!)
     else setError(student ? 'Check the pairing code for this lab.' : 'Check your role, school email, and password.')
   }
@@ -68,7 +69,7 @@ export function Gateway({ enter }: Props) {
               <Icon size={19} />{label}{role === id && <Check size={14} className="role-check" />}
             </button>
           )}</div></fieldset>
-          {student ? <>
+          {student && savedDesk ? <div className="paired-line"><Monitor size={18} /><strong>Lab-1 · {savedDesk}</strong><button type="button" onClick={() => setSavedDesk(undefined)}>Change desk</button></div> : student ? <>
             <label htmlFor="code">Lab pairing code</label>
             <div className="field"><KeyRound /><input id="code" required value={code} onChange={e => setCode(e.target.value)} placeholder="Enter pairing code" /></div>
             <label htmlFor="desk">Computer desk</label>

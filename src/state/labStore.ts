@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import type { Period } from './classroom'
 import type { LabEvent } from '../labBridge'
 
 export const grades = [3, 4, 5, 6, 7, 8] as const
@@ -18,7 +19,8 @@ type Documents = {
   labs: { id: string; schoolId: string; pairingCode: string; deskIds: string[]; maxAllowedMission: number }
   teachers: { email: string; grade: number; schoolId: string }
   desks: { id: string; labId: string }
-  periods: { date: string; grade: number; section: string; labId: string; minutes: number; teacherEmail: string }
+  rooms: { active: Period | null }
+  periods: { started?: number; ended?: number; substitute?: string; handover?: boolean; snapshot?: Period; date: string; grade: number; section: string; labId: string; minutes: number; teacherEmail: string }
   telemetry: LabEvent & { workspaceId: string; updatedAt: string }
 }
 type Collection = keyof Documents
@@ -77,4 +79,11 @@ export function recordLabEvent(workspaceId: string, event: LabEvent) {
   putDocument('telemetry', `${workspaceId}/${event.missionId}/${event.type}`, {
     ...event, workspaceId, updatedAt: new Date().toISOString()
   })
+}
+
+export function gradeHistory(grade: number) {
+  return Object.keys(localStorage).filter(path => path.startsWith(prefix + 'periods/'))
+    .map(path => readDocument('periods', decodeURIComponent(path.slice((prefix + 'periods/').length)))!)
+    .filter(period => period.grade === grade)
+    .sort((a, b) => (b.started ?? Date.parse(b.date)) - (a.started ?? Date.parse(a.date)))
 }

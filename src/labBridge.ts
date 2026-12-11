@@ -1,5 +1,5 @@
 export type LabEvent =
-  | { type: 'OATHWELL_PROGRESS'; missionId: string; step: number; pct: number }
+  | { type: 'OATHWELL_PROGRESS'; missionId: string; step: number; pct: number; attemptMistakes?: number }
   | { type: 'OATHWELL_MISTAKE'; missionId: string; step: number; mistakes: number }
   | { type: 'OATHWELL_COMPLETE'; missionId: string; stars: 1 | 2 | 3 }
 export type Gate = { type: 'OATHWELL_GATE'; maxAllowedMission: number }
@@ -19,7 +19,7 @@ export function isLabEvent(data: unknown): data is LabEvent {
   const event = data as Record<string, unknown>
   if (typeof event.missionId !== 'string' || !/^m(?:[1-9]|10|11)$/.test(event.missionId)) return false
   switch (event.type) {
-    case 'OATHWELL_PROGRESS': return integer(event.step, 1) && integer(event.pct, 0, 100)
+    case 'OATHWELL_PROGRESS': return integer(event.step, 1) && integer(event.pct, 0, 100) && (event.attemptMistakes === undefined || integer(event.attemptMistakes, 0))
     case 'OATHWELL_MISTAKE': return integer(event.step, 1) && integer(event.mistakes, 1)
     case 'OATHWELL_COMPLETE': return integer(event.stars, 1, 3)
     default: return false

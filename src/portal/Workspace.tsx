@@ -1,6 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Building2, FlaskConical, LayoutDashboard, LogOut, Monitor, PanelLeft, School } from 'lucide-react'
-import { isLabEvent, type Gate } from '../labBridge'
+import { ActivityFrame } from './ActivityFrame'
+import { Teacher } from './Teacher'
+import { Student } from './Student'
+import { SaveNotice } from './classroomUI'
+import './classroom.css'
 import { recordLabEvent, useDocument } from '../state/labStore'
 import { Brand } from './Gateway'
 import type { Identity } from './session'
@@ -28,13 +32,14 @@ export function Workspace({ identity, logout }: { identity: Identity; logout: ()
     return () => window.removeEventListener('keydown', key)
   }, [])
   useEffect(() => { localStorage.setItem('oathwell.sidebar', collapsed ? 'rail' : 'open') }, [collapsed])
-  if (inLab) return <LabHost identity={identity} maxAllowedMission={lab.maxAllowedMission} />
-  return <div className={'shell' + (collapsed ? ' rail' : '')}>
+  if (inLab && identity.role !== 'student') return <LabHost identity={identity} maxAllowedMission={lab.maxAllowedMission} />
+  return <div className={'shell ' + identity.role + '-shell' + (collapsed ? ' rail' : '')}>
     <aside className="sidebar"><Brand /><nav aria-label="Workspace navigation">
       <a href={home} aria-label="Overview" title="Overview" aria-current="page"><LayoutDashboard /><span>Overview</span></a>
-      <a href={activity} aria-label="AI Lifecycle Lab" title="AI Lifecycle Lab"><FlaskConical /><span>AI Lifecycle Lab</span></a>
+      {identity.role !== 'student' && <a href={activity} aria-label="AI Lifecycle Lab" title="AI Lifecycle Lab"><FlaskConical /><span>AI Lifecycle Lab</span></a>}
     </nav><button className="logout" onClick={logout} title="Sign out" aria-label="Sign out"><LogOut /><span>Sign out</span></button></aside>
-    <div className="workspace"><header className="workspace-bar"><button aria-label="Toggle sidebar" aria-expanded={!collapsed} className="icon-btn collapse-toggle" onClick={() => setCollapsed(!collapsed)}><PanelLeft /></button><strong>{portal} portal</strong><span>{identity.name}</span></header>
+    <div className="workspace"><header className="workspace-bar"><button aria-label="Toggle sidebar" aria-expanded={!collapsed} className="icon-btn collapse-toggle" onClick={() => setCollapsed(!collapsed)}><PanelLeft /></button><strong>{portal} portal</strong><span>{identity.name}</span>{(identity.role === 'teacher' || identity.role === 'student') && <button className="mobile-signout" onClick={logout} aria-label="Sign out"><LogOut/></button>}</header>
+      {identity.role === 'teacher' ? <Teacher email={identity.id}/> : identity.role === 'student' ? <Student desk={identity.id}/> :
       <main className="workspace-main"><p className="school-line"><School size={17} /> {school.name}</p><h1>Workspace overview</h1>
         <div className="context-row">{details.map(({ Icon, label, value }) =>
           <div key={label}><Icon size={20} /><span>{label}<b>{value}</b></span></div>
@@ -43,27 +48,14 @@ export function Workspace({ identity, logout }: { identity: Identity; logout: ()
           <small>CLASS 8 · CHAPTER 1</small><h2>AI Project Lifecycle</h2><p>Join the AI Club to build a score predictor across 11 interactive missions.</p>
           <a className="primary" href={activity}>Open lab <ArrowRight size={17} /></a>
         </div></article>
-      </main>
+      </main>}
+      <SaveNotice/>
     </div>
   </div>
 }
 
 function LabHost({ identity, maxAllowedMission }: { identity: Identity; maxAllowedMission: number }) {
-  const frame = useRef<HTMLIFrameElement>(null)
-  const sendGate = () => {
-    const command: Gate = { type: 'OATHWELL_GATE', maxAllowedMission }
-    frame.current?.contentWindow?.postMessage(command, location.origin)
-  }
-  useEffect(sendGate, [maxAllowedMission])
-  useLayoutEffect(() => {
-    function receive(event: MessageEvent) {
-      if (event.source === frame.current?.contentWindow && event.origin === location.origin && isLabEvent(event.data))
-        recordLabEvent(identity.id, event.data)
-    }
-    window.addEventListener('message', receive)
-    return () => window.removeEventListener('message', receive)
-  }, [identity.id])
   return <main className="lab-host"><header><a href={'/' + identity.role}><ArrowLeft size={16} /> Workspace</a><span>AI Lifecycle Lab</span></header>
-    <iframe title="Class 8 AI Lifecycle Lab" src={'/lab.html?workspace=' + encodeURIComponent(identity.id)} ref={frame} onLoad={sendGate} />
+    <ActivityFrame workspace={identity.id} limit={maxAllowedMission} receive={event=>recordLabEvent(identity.id,event)}/>
   </main>
 }

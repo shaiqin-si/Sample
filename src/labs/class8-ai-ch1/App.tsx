@@ -47,7 +47,7 @@ export function App() {
   return (
     <Frame title={title}>
       <div className={css.lab}>
-        <BrixPanel busy={screen.kind === "mission"} />
+        <BrixPanel busy={screen.kind === "mission"} mission={m?.id ?? "m1"} />
         {screen.kind === "map" && <MapScreen go={go} open={screen.open} msg={screen.msg} stamped={screen.stamped} />}
         {screen.kind === "notes" && <Notes go={go} />}
         {screen.kind === "mission" && <MissionRunner key={`${screen.id}-${screen.run}`} id={screen.id} go={go} />}
